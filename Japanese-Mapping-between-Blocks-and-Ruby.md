@@ -49,6 +49,55 @@
 
 このカテゴリのブロックは Scratch 3.0 と同じものです。
 
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| LOOKS_SAYFORSECS              | (こんにちは!) と (2) 秒言う             | `say("こんにちは!", 2)`             | ○    | ○    |
+| LOOKS_SAY                     | (こんにちは!) と言う                    | `say("こんにちは!")`                | ○    | ○    |
+| LOOKS_THINKFORSECS            | (うーん...) と (2) 秒考える             | `think("うーん...", 2)`             | ○    | ○    |
+| LOOKS_THINK                   | (うーん...) と考える                    | `think("うーん...")`                | ○    | ○    |
+| LOOKS_SWITCHCOSTUMETO         | コスチュームを (コスチューム1▼) にする | `switch_costume("コスチューム1")`   | ○    | ○    |
+| LOOKS_NEXTCOSTUME             | 次のコスチュームにする                  | `next_costume`                      | ○    | ○    |
+| LOOKS_SWITCHBACKDROPTO        | 背景を (背景1▼) にする                 | `switch_backdrop("背景1")`          | ○    | ○    |
+| LOOKS_SWITCHBACKDROPTOANDWAIT | 背景を (背景1▼) にして待つ             | `switch_backdrop_and_wait("背景1")` | ○    | ○    |
+| LOOKS_NEXTBACKDROP_BLOCK      | 次の背景にする                          | `next_backdrop`                     | ○    | ○    |
+| LOOKS_CHANGESIZEBY            | 大きさを (10) ずつ変える                | `self.size += 10`                   | ○    | ○    |
+| LOOKS_SETSIZETO               | 大きさを (100) %にする                  | `self.size = 100`                   | ○    | ○    |
+| LOOKS_CHANGEEFFECTBY          | [色▼] の効果を (25) ずつ変える         | `change_effect_by("color", 25)`     | ○    | ○    |
+| LOOKS_SETEFFECTTO             | [色▼] の効果を (0) にする              | `set_effect("color", 0)`            | ○    | ○    |
+| LOOKS_CLEARGRAPHICEFFECTS     | 画像効果をなくす                        | `clear_graphic_effects`             | ○    | ○    |
+| LOOKS_SHOW                    | 表示する                                | `show`                              | ○    | ○    |
+| LOOKS_HIDE                    | 隠す                                    | `hide`                              | ○    | ○    |
+| LOOKS_GOTOFRONTBACK           | [最前面▼] へ移動する                   | `go_to_layer("front")`              | ○    | ○    |
+| LOOKS_GOFORWARDBACKWARDLAYERS | (1) 層 [手前に出す▼]                   | `go_layers(1, "forward")`           | ○    | ○    |
+| LOOKS_COSTUMENUMBERNAME       | コスチュームの [番号▼]                 | `costume_number`                    | ○    | ○    |
+| LOOKS_COSTUMENUMBERNAME       | コスチュームの [名前▼]                 | `costume_name`                      | ○    | ○    |
+| LOOKS_BACKDROPNUMBERNAME      | 背景の [番号▼]                         | `backdrop_number`                   | ○    | ○    |
+| LOOKS_BACKDROPNUMBERNAME      | 背景の [名前▼]                         | `backdrop_name`                     | ○    | ○    |
+| LOOKS_SIZE                    | 大きさ                                  | `size`                              | ○    | ○    |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+| (なし)                                 | %コスチューム名% | `"%コスチューム名%"`  | ○    | ○    |
+| (なし)                                 | %背景名%         | `"%背景名%"`          | ○    | ○    |
+| LOOKS_NEXTBACKDROP                     | 次の背景         | `"next backdrop"`     | ○    | ○    |
+| LOOKS_PREVIOUSBACKDROP                 | 前の背景         | `"previous backdrop"` | ○    | ○    |
+| LOOKS_RANDOMBACKDROP                   | どれかの背景     | `"random backdrop"`   | ○    | ○    |
+| LOOKS_EFFECT_COLOR                     | 色               | `"color"`             | ○    | ○    |
+| LOOKS_EFFECT_FISHEYE                   | 魚眼レンズ       | `"fisheye"`           | ○    | ○    |
+| LOOKS_EFFECT_WHIRL                     | 渦巻き           | `"whirl"`             | ○    | ○    |
+| LOOKS_EFFECT_PIXELATE                  | ピクセル化       | `"pixelate"`          | ○    | ○    |
+| LOOKS_EFFECT_MOSAIC                    | モザイク         | `"mosaic"`            | ○    | ○    |
+| LOOKS_EFFECT_BRIGHTNESS                | 明るさ           | `"brightness"`        | ○    | ○    |
+| LOOKS_EFFECT_GHOST                     | 幽霊             | `"ghost"`             | ○    | ○    |
+| LOOKS_GOTOFRONTBACK_FRONT              | 最前面           | `"front"`             | ○    | ○    |
+| LOOKS_GOTOFRONTBACK_BACK               | 最背面           | `"back"`              | ○    | ○    |
+| LOOKS_GOFORWARDBACKWARDLAYERS_FORWARD  | 手前に出す       | `"forward"`           | ○    | ○    |
+| LOOKS_GOFORWARDBACKWARDLAYERS_BACKWARD | 奥に下げる       | `"backward"`          | ○    | ○    |
+
 ## 音
 
 このカテゴリのブロックは Scratch 3.0 と同じものです。
@@ -200,48 +249,6 @@
 | EVENT_WHENKEYPRESSED_DOWN | 下向き矢印 |
 | EVENT_WHENKEYPRESSED_UP | 上向き矢印 |
 | EVENT_WHENKEYPRESSED_ANY | どれかの |
-| LOOKS_SAYFORSECS | %1 と %2 秒言う |
-| LOOKS_SAY | %1 と言う |
-| LOOKS_HELLO | こんにちは! |
-| LOOKS_THINKFORSECS | %1 と %2 秒考える |
-| LOOKS_THINK | %1 と考える |
-| LOOKS_HMM | うーん... |
-| LOOKS_SHOW | 表示する |
-| LOOKS_HIDE | 隠す |
-| LOOKS_HIDEALLSPRITES | すべてのスプライトを隠す |
-| LOOKS_EFFECT_COLOR | 色 |
-| LOOKS_EFFECT_FISHEYE | 魚眼レンズ |
-| LOOKS_EFFECT_WHIRL | 渦巻き |
-| LOOKS_EFFECT_PIXELATE | ピクセル化 |
-| LOOKS_EFFECT_MOSAIC | モザイク |
-| LOOKS_EFFECT_BRIGHTNESS | 明るさ |
-| LOOKS_EFFECT_GHOST | 幽霊 |
-| LOOKS_CHANGEEFFECTBY | %1 の効果を %2 ずつ変える |
-| LOOKS_SETEFFECTTO | %1 の効果を %2 にする |
-| LOOKS_CLEARGRAPHICEFFECTS | 画像効果をなくす |
-| LOOKS_CHANGESIZEBY | 大きさを %1 ずつ変える |
-| LOOKS_SETSIZETO | 大きさを %1 %にする |
-| LOOKS_SIZE | 大きさ |
-| LOOKS_CHANGESTRETCHBY | 伸びを %1 ずつ変える |
-| LOOKS_SETSTRETCHTO | 伸びを %1 %にする |
-| LOOKS_SWITCHCOSTUMETO | コスチュームを %1 にする |
-| LOOKS_NEXTCOSTUME | 次のコスチュームにする |
-| LOOKS_SWITCHBACKDROPTO | 背景を %1 にする |
-| LOOKS_GOTOFRONTBACK | %1 へ移動する |
-| LOOKS_GOTOFRONTBACK_FRONT | 最前面 |
-| LOOKS_GOTOFRONTBACK_BACK | 最背面 |
-| LOOKS_GOFORWARDBACKWARDLAYERS | %2 層 %1 |
-| LOOKS_GOFORWARDBACKWARDLAYERS_FORWARD | 手前に出す |
-| LOOKS_GOFORWARDBACKWARDLAYERS_BACKWARD | 奥に下げる |
-| LOOKS_BACKDROPNUMBERNAME | 背景の %1 |
-| LOOKS_COSTUMENUMBERNAME | コスチュームの %1 |
-| LOOKS_NUMBERNAME_NUMBER | 番号 |
-| LOOKS_NUMBERNAME_NAME | 名前 |
-| LOOKS_SWITCHBACKDROPTOANDWAIT | 背景を %1 にして待つ |
-| LOOKS_NEXTBACKDROP_BLOCK | 次の背景にする |
-| LOOKS_NEXTBACKDROP | 次の背景 |
-| LOOKS_PREVIOUSBACKDROP | 前の背景 |
-| LOOKS_RANDOMBACKDROP | どれかの背景 |
 | OPERATORS_ADD | %1 + %2 |
 | OPERATORS_SUBTRACT | %1 - %2 |
 | OPERATORS_MULTIPLY | %1 * %2 |
