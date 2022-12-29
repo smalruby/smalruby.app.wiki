@@ -14,7 +14,7 @@
 ブロックとRubyの命令との対応は以下です。
 
 | ID                        | ブロック                                     | Ruby                                 | ブロック→Ruby | Ruby→ブロック |
-| ---                       | ---                                          | ---                                  | ○             | ○             |
+| ---                       | ---                                          | ---                                  | ---           | ---           |
 | `MOTION_MOVESTEPS`        | (10) 歩動かす                                | `move(10)`                           | ○             | ○             |
 | `MOTION_TURNLEFT`         | 時計回りに (15) 度回す                       | `turn_right(15)`                     | ○             | ○             |
 | `MOTION_TURNRIGHT`        | 反時計回りに (15) 度回す                     | `turn_left(15)`                      | ○             | ○             |
@@ -543,7 +543,7 @@
 | pen.setHue | ペンの色を[HUE]にする |
 | pen.setShade | ペンの濃さを[SHADE]にする |
 | pen.setSize | ペンの太さを[SIZE]にする |
-    | pen.stamp | スタンプ |
+| pen.stamp | スタンプ |
 | speech.defaultWhenIHearValue | 行こう |
 | speech.extensionName | 音声認識 |
 | speech.listenAndWait | 聞いて |
@@ -599,4 +599,3 @@
 | wedo2.tiltDirection.up | 上 |
 | wedo2.whenDistance | 距離[OP][REFERENCE]のとき |
 | wedo2.whenTilted | [TILT_DIRECTION_ANY]に傾いたと |
-
