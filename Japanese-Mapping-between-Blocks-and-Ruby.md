@@ -104,38 +104,24 @@
 
 ブロックとRubyの命令やリテラルとの対応は以下です。
 
-| ID                   | ブロック                   | Ruby | ブ→R | R→ブ |
-| ---                  | ---                        | ---  | ---   | ---   |
-| SOUND_PLAY           | %1 の音を鳴らす            |      |       |       |
-| SOUND_PLAYUNTILDONE  | 終わるまで %1 の音を鳴らす |      |       |       |
-| SOUND_STOPALLSOUNDS  | すべての音を止める         |      |       |       |
-| SOUND_SETEFFECTO     | %1 の効果を %2 にする      |      |       |       |
-| SOUND_CHANGEEFFECTBY | %1 の効果を %2 ずつ変える  |      |       |       |
-| SOUND_CLEAREFFECTS   | 音の効果をなくす           |      |       |       |
-| SOUND_EFFECTS_PITCH  | ピッチ                     |      |       |       |
-| SOUND_EFFECTS_PAN    | 左右にパン                 |      |       |       |
-| SOUND_CHANGEVOLUMEBY | 音量を %1 ずつ変える       |      |       |       |
-| SOUND_SETVOLUMETO    | 音量を %1 %にする          |      |       |       |
-| SOUND_VOLUME         | 音量                       |      |       |       |
-| SOUND_RECORD         | 録音...                    |      |       |       |
+| ID                   | ブロック                            | Ruby                                  | ブ→R | R→ブ |
+| ---                  | ---                                 | ---                                   | ---   | ---   |
+| SOUND_PLAYUNTILDONE  | 終わるまで (Meow▼) の音を鳴らす    | `play_until_done("Meow")`             | ○    | ○    |
+| SOUND_PLAY           | (Meow▼) の音を鳴らす               | `play("Meow")`                        | ○    | ○    |
+| SOUND_STOPALLSOUNDS  | すべての音を止める                  | `stop_all_sounds`                     | ○    | ○    |
+| SOUND_CHANGEEFFECTBY | [ピッチ▼] の効果を (10) ずつ変える | `change_sound_effect_by("PITCH", 10)` | ○    | ○    |
+| SOUND_SETEFFECTO     | [ピッチ▼] の効果を (100) にする    | `set_sound_effect("PITCH", 100)`      | ○    | ○    |
+| SOUND_CLEAREFFECTS   | 音の効果をなくす                    | `clear_sound_effects`                 | ○    | ○    |
+| SOUND_CHANGEVOLUMEBY | 音量を (-10) ずつ変える             | `self.volume += -10`                  | ○    | ○    |
+| SOUND_SETVOLUMETO    | 音量を (100) %にする                | `self.volume = 100`                   | ○    | ○    |
+| SOUND_VOLUME         | 音量                                | `volume`                              | ○    | ○    |
 
 選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
 
-| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
-| ---                                    | ---              | ---                   | ---   | ---   |
-
-```ruby
-play_until_done("Meow")
-play("Meow")
-stop_all_sounds
-change_sound_effect_by("PITCH", 10)
-change_sound_effect_by("PAN", 10)
-set_sound_effect("PITCH", 100)
-clear_sound_effects
-self.volume += -10
-self.volume = 100
-volume
-```
+| ID                  | ブロックの選択肢 | Ruby      | ブ→R | R→ブ |
+| ---                 | ---              | ---       | ---   | ---   |
+| SOUND_EFFECTS_PITCH | ピッチ           | `"PITCH"` | ○    | ○    |
+| SOUND_EFFECTS_PAN   | 左右にパン       | `"PAN"`   | ○    | ○    |
 
 ## イベント
 
@@ -143,63 +129,30 @@ volume
 
 ブロックとRubyの命令やリテラルとの対応は以下です。
 
-| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
-| ---                           | ---                                     | ---                                 | ---   | ---   |
-| EVENT_WHENFLAGCLICKED | %1 が押されたとき |
-| EVENT_WHENTHISSPRITECLICKED | このスプライトが押されたとき |
-| EVENT_WHENSTAGECLICKED | ステージが押されたとき |
-| EVENT_WHENTOUCHINGOBJECT | このスプライトが %1 に触れたとき |
-| EVENT_WHENBROADCASTRECEIVED | %1 を受け取ったとき |
-| EVENT_WHENBACKDROPSWITCHESTO | 背景が %1 になったとき |
-| EVENT_WHENGREATERTHAN | %1 > %2 のとき |
-| EVENT_WHENGREATERTHAN_TIMER | タイマー |
-| EVENT_WHENGREATERTHAN_LOUDNESS | 音量 |
-| EVENT_BROADCAST | %1 を送る |
-| EVENT_BROADCASTANDWAIT | %1 を送って待つ |
-| EVENT_WHENKEYPRESSED | %1 キーが押されたとき |
-| EVENT_WHENKEYPRESSED_SPACE | スペース |
-| EVENT_WHENKEYPRESSED_LEFT | 左向き矢印 |
-| EVENT_WHENKEYPRESSED_RIGHT | 右向き矢印 |
-| EVENT_WHENKEYPRESSED_DOWN | 下向き矢印 |
-| EVENT_WHENKEYPRESSED_UP | 上向き矢印 |
-| EVENT_WHENKEYPRESSED_ANY | どれかの |
+| ID                           | ブロック                          | Ruby                                                     | ブ→R | R→ブ                                                     |
+| ---                          | ---                               | ---                                                      | ---   | ---                                                       |
+| EVENT_WHENFLAGCLICKED        | フラグが押されたとき              | `self.when(:flag_clicked) do`<br>`end`                   | ○    | ○                                                        |
+| EVENT_WHENKEYPRESSED         | [スペース▼] キーが押されたとき   | `self.when(:key_pressed, "space") do`<br>`end`           | ○    | ○                                                        |
+| EVENT_WHENTHISSPRITECLICKED  | このスプライトが押されたとき      | `self.when(:clicked) do`<br>`end`                        | ○    | ○                                                        |
+| EVENT_WHENSTAGECLICKED       | ステージが押されたとき            | `Stage.when(:clicked) do`<br>`end`                       | ○    | [☓](https://github.com/smalruby/smalruby3-gui/issues/307) |
+| EVENT_WHENBACKDROPSWITCHESTO | 背景が [backdrop1▼] になったとき | `self.when(:backdrop_switches, "backdrop1") do`<br>`end` | ○    | ○                                                        |
+| EVENT_WHENGREATERTHAN        | [音量▼] > (10) のとき            | `self.when(:greater_than, "loudness", 10) do`<br>`end`   | ○    | ○                                                        |
+| EVENT_WHENBROADCASTRECEIVED  | [message1▼] を受け取ったとき     | `self.when(:receive, "message1") do`<br>`end`            | ○    | ○                                                        |
+| EVENT_BROADCAST              | (message1▼) を送る               | `broadcast("message1")`                                  | ○    | ○                                                        |
+| EVENT_BROADCASTANDWAIT       | (message1▼) を送って待つ         | `broadcast_and_wait("message1")`                         | ○    | ○                                                        |
 
 選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
 
-| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
-| ---                                    | ---              | ---                   | ---   | ---   |
-
-```ruby
-self.when(:flag_clicked) do
-end
-
-self.when(:key_pressed, "space") do
-end
-
-self.when(:clicked) do
-end
-
-self.when(:key_pressed, "any") do
-end
-
-self.when(:key_pressed, "a") do
-end
-
-self.when(:backdrop_switches, "backdrop1") do
-end
-
-self.when(:greater_than, "loudness", 10) do
-end
-
-self.when(:greater_than, "timer", 10) do
-end
-
-self.when(:receive, "message1") do
-end
-
-broadcast("message1")
-broadcast_and_wait("message1")
-```
+| ID                             | ブロックの選択肢 | Ruby            | ブ→R | R→ブ |
+| ---                            | ---              | ---             | ---   | ---   |
+| EVENT_WHENKEYPRESSED_SPACE     | スペース         | `"space"`       | ○    | ○    |
+| EVENT_WHENKEYPRESSED_LEFT      | 左向き矢印       | `"left arrow"`  | ○    | ○    |
+| EVENT_WHENKEYPRESSED_RIGHT     | 右向き矢印       | `"right arrow"` | ○    | ○    |
+| EVENT_WHENKEYPRESSED_DOWN      | 下向き矢印       | `"down arrow"`  | ○    | ○    |
+| EVENT_WHENKEYPRESSED_UP        | 上向き矢印       | `"up arrow"`    | ○    | ○    |
+| EVENT_WHENKEYPRESSED_ANY       | どれかの         | `"any"`         | ○    | ○    |
+| EVENT_WHENGREATERTHAN_LOUDNESS | 音量             | `"loudness"`    | ○    | ○    |
+| EVENT_WHENGREATERTHAN_TIMER    | タイマー         | `"timer"`       | ○    | ○    |
 
 ## 制御
 
