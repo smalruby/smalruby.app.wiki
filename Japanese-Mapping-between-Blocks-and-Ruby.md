@@ -13,37 +13,37 @@
 
 ブロックとRubyの命令やリテラルとの対応は以下です。
 
-| ID                        | ブロック                                     | Ruby                                 | ブ→R | R→ブ |
-| ---                       | ---                                          | ---                                  | ---   | ---   |
-| `MOTION_MOVESTEPS`        | (10) 歩動かす                                | `move(10)`                           | ○    | ○    |
-| `MOTION_TURNLEFT`         | 時計回りに (15) 度回す                       | `turn_right(15)`                     | ○    | ○    |
-| `MOTION_TURNRIGHT`        | 反時計回りに (15) 度回す                     | `turn_left(15)`                      | ○    | ○    |
-| `MOTION_GOTO`             | (どこかの場所▼) へ行く                      | `go_to("_random_")`                  | ○    | ○    |
-| `MOTION_GOTOXY`           | x座標を (0) 、y座標を (0) にする             | `go_to([0, 0])`                      | ○    | ○    |
-| `MOTION_GLIDETO`          | (1) 秒で (どこかの場所▼) へ行く             | `glide("_random_", secs: 1)`         | ○    | ○    |
-| `MOTION_GLIDESECSTOXY`    | (1) 秒でx座標を (0) に、y座標を (0) に変える | `glide([0, 0], secs: 1)`             | ○    | ○    |
-| `MOTION_POINTINDIRECTION` | (90) 度に向ける                              | `self.direction = 90`                | ○    | ○    |
-| `MOTION_POINTTOWARDS`     | (マウスのポインター▼) へ向ける              | `point_towards("_mouse_")`           | ○    | ○    |
-| `MOTION_CHANGEXBY`        | x座標を (10) ずつ変える                      | `self.x += 10`                       | ○    | ○    |
-| `MOTION_SETX`             | x座標を (0) にする                           | `self.x = 0`                         | ○    | ○    |
-| `MOTION_CHANGEYBY`        | y座標を (10) ずつ変える                      | `self.y += 10`                       | ○    | ○    |
-| `MOTION_SETY`             | y座標を (0) にする                           | `self.y = 0`                         | ○    | ○    |
-| `MOTION_IFONEDGEBOUNCE`   | もし端に着いたら、跳ね返る                   | `bounce_if_on_edge`                  | ○    | ○    |
-| `MOTION_SETROTATIONSTYLE` | 回転方法を [左右のみ▼] にする               | `self.rotation_style = "left-right"` | ○    | ○    |
-| `MOTION_XPOSITION`        | x座標                                        | `x`                                  | ○    | ○    |
-| `MOTION_YPOSITION`        | y座標                                        | `y`                                  | ○    | ○    |
-| `MOTION_DIRECTION`        | 向き                                         | `direction`                          | ○    | ○    |
+| ID                      | ブロック                                     | Ruby                                 | ブ→R | R→ブ |
+| ---                     | ---                                          | ---                                  | ---   | ---   |
+| MOTION_MOVESTEPS        | (10) 歩動かす                                | `move(10)`                           | ○    | ○    |
+| MOTION_TURNLEFT         | 時計回りに (15) 度回す                       | `turn_right(15)`                     | ○    | ○    |
+| MOTION_TURNRIGHT        | 反時計回りに (15) 度回す                     | `turn_left(15)`                      | ○    | ○    |
+| MOTION_GOTO             | (どこかの場所▼) へ行く                      | `go_to("_random_")`                  | ○    | ○    |
+| MOTION_GOTOXY           | x座標を (0) 、y座標を (0) にする             | `go_to([0, 0])`                      | ○    | ○    |
+| MOTION_GLIDETO          | (1) 秒で (どこかの場所▼) へ行く             | `glide("_random_", secs: 1)`         | ○    | ○    |
+| MOTION_GLIDESECSTOXY    | (1) 秒でx座標を (0) に、y座標を (0) に変える | `glide([0, 0], secs: 1)`             | ○    | ○    |
+| MOTION_POINTINDIRECTION | (90) 度に向ける                              | `self.direction = 90`                | ○    | ○    |
+| MOTION_POINTTOWARDS     | (マウスのポインター▼) へ向ける              | `point_towards("_mouse_")`           | ○    | ○    |
+| MOTION_CHANGEXBY        | x座標を (10) ずつ変える                      | `self.x += 10`                       | ○    | ○    |
+| MOTION_SETX             | x座標を (0) にする                           | `self.x = 0`                         | ○    | ○    |
+| MOTION_CHANGEYBY        | y座標を (10) ずつ変える                      | `self.y += 10`                       | ○    | ○    |
+| MOTION_SETY             | y座標を (0) にする                           | `self.y = 0`                         | ○    | ○    |
+| MOTION_IFONEDGEBOUNCE   | もし端に着いたら、跳ね返る                   | `bounce_if_on_edge`                  | ○    | ○    |
+| MOTION_SETROTATIONSTYLE | 回転方法を [左右のみ▼] にする               | `self.rotation_style = "left-right"` | ○    | ○    |
+| MOTION_XPOSITION        | x座標                                        | `x`                                  | ○    | ○    |
+| MOTION_YPOSITION        | y座標                                        | `y`                                  | ○    | ○    |
+| MOTION_DIRECTION        | 向き                                         | `direction`                          | ○    | ○    |
 
 選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%スプライト名%"` というのは、例えばスプライトの名前が `Abby` だとするとRubyのリテラルが `"Abby"` に対応することを表しています。
 
-| ID                                  | ブロックの選択肢   | Ruby               | ブ→R | R→ブ |
-| ---                                 | ---                | ---                | ---   | ---   |
-| `MOTION_GOTO_RANDOM`                | どこかの場所       | `"_random_"`       | ○    | ○    |
-| `MOTION_GOTO_POINTER`               | マウスのポインター | `"_mounse_"`       | ○    | ○    |
-| (なし)                              | %スプライト名%     | `"%スプライト名%"` | ○    | ○    |
-| `MOTION_SETROTATIONSTYLE_LEFTRIGHT` | 左右のみ           | `"left-right"`     | ○    | ○    |
-| `OTION_SETROTATIONSTYLE_DONTROTATE` | 回転しない         | `"don't rotate"`   | ○    | ○    |
-| `MOTION_SETROTATIONSTYLE_ALLAROUND` | 自由に回転         | `"all around"`     | ○    | ○    |
+| ID                                | ブロックの選択肢   | Ruby               | ブ→R | R→ブ |
+| ---                               | ---                | ---                | ---   | ---   |
+| MOTION_GOTO_RANDOM                | どこかの場所       | `"_random_"`       | ○    | ○    |
+| MOTION_GOTO_POINTER               | マウスのポインター | `"_mounse_"`       | ○    | ○    |
+| (なし)                            | %スプライト名%     | `"%スプライト名%"` | ○    | ○    |
+| MOTION_SETROTATIONSTYLE_LEFTRIGHT | 左右のみ           | `"left-right"`     | ○    | ○    |
+| OTION_SETROTATIONSTYLE_DONTROTATE | 回転しない         | `"don't rotate"`   | ○    | ○    |
+| MOTION_SETROTATIONSTYLE_ALLAROUND | 自由に回転         | `"all around"`     | ○    | ○    |
 
 ## 見た目
 
@@ -102,96 +102,113 @@
 
 このカテゴリのブロックは Scratch 3.0 と同じものです。
 
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                   | ブロック                   | Ruby | ブ→R | R→ブ |
+| ---                  | ---                        | ---  | ---   | ---   |
+| SOUND_PLAY           | %1 の音を鳴らす            |      |       |       |
+| SOUND_PLAYUNTILDONE  | 終わるまで %1 の音を鳴らす |      |       |       |
+| SOUND_STOPALLSOUNDS  | すべての音を止める         |      |       |       |
+| SOUND_SETEFFECTO     | %1 の効果を %2 にする      |      |       |       |
+| SOUND_CHANGEEFFECTBY | %1 の効果を %2 ずつ変える  |      |       |       |
+| SOUND_CLEAREFFECTS   | 音の効果をなくす           |      |       |       |
+| SOUND_EFFECTS_PITCH  | ピッチ                     |      |       |       |
+| SOUND_EFFECTS_PAN    | 左右にパン                 |      |       |       |
+| SOUND_CHANGEVOLUMEBY | 音量を %1 ずつ変える       |      |       |       |
+| SOUND_SETVOLUMETO    | 音量を %1 %にする          |      |       |       |
+| SOUND_VOLUME         | 音量                       |      |       |       |
+| SOUND_RECORD         | 録音...                    |      |       |       |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+play_until_done("Meow")
+play("Meow")
+stop_all_sounds
+change_sound_effect_by("PITCH", 10)
+change_sound_effect_by("PAN", 10)
+set_sound_effect("PITCH", 100)
+clear_sound_effects
+self.volume += -10
+self.volume = 100
+volume
+```
+
 ## イベント
 
 このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| EVENT_WHENFLAGCLICKED | %1 が押されたとき |
+| EVENT_WHENTHISSPRITECLICKED | このスプライトが押されたとき |
+| EVENT_WHENSTAGECLICKED | ステージが押されたとき |
+| EVENT_WHENTOUCHINGOBJECT | このスプライトが %1 に触れたとき |
+| EVENT_WHENBROADCASTRECEIVED | %1 を受け取ったとき |
+| EVENT_WHENBACKDROPSWITCHESTO | 背景が %1 になったとき |
+| EVENT_WHENGREATERTHAN | %1 > %2 のとき |
+| EVENT_WHENGREATERTHAN_TIMER | タイマー |
+| EVENT_WHENGREATERTHAN_LOUDNESS | 音量 |
+| EVENT_BROADCAST | %1 を送る |
+| EVENT_BROADCASTANDWAIT | %1 を送って待つ |
+| EVENT_WHENKEYPRESSED | %1 キーが押されたとき |
+| EVENT_WHENKEYPRESSED_SPACE | スペース |
+| EVENT_WHENKEYPRESSED_LEFT | 左向き矢印 |
+| EVENT_WHENKEYPRESSED_RIGHT | 右向き矢印 |
+| EVENT_WHENKEYPRESSED_DOWN | 下向き矢印 |
+| EVENT_WHENKEYPRESSED_UP | 上向き矢印 |
+| EVENT_WHENKEYPRESSED_ANY | どれかの |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+self.when(:flag_clicked) do
+end
+
+self.when(:key_pressed, "space") do
+end
+
+self.when(:clicked) do
+end
+
+self.when(:key_pressed, "any") do
+end
+
+self.when(:key_pressed, "a") do
+end
+
+self.when(:backdrop_switches, "backdrop1") do
+end
+
+self.when(:greater_than, "loudness", 10) do
+end
+
+self.when(:greater_than, "timer", 10) do
+end
+
+self.when(:receive, "message1") do
+end
+
+broadcast("message1")
+broadcast_and_wait("message1")
+```
 
 ## 制御
 
 このカテゴリのブロックは Scratch 3.0 と同じものです。
 
-## 調べる
+ブロックとRubyの命令やリテラルとの対応は以下です。
 
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-## 演算
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-## 変数
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-## ブロック定義
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-## 拡張機能 / 音楽
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-
-## 拡張機能 / ペン
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-
-## 拡張機能 / ビデオモーションセンサー
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-
-## 拡張機能 / 音声合成
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-
-## 拡張機能 / 翻訳
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-
-## 拡張機能 / Makey Makey
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-
-## 拡張機能 / micro:bit
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-
-## 拡張機能 / LEGO MINDSTORMS EV3
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-
-## 拡張機能 / LEGO BOOST
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-## 拡張機能 / LEGO Education WeDo 2.0
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-## 拡張機能 / Go Direct Force & Acceleration
-
-このカテゴリのブロックは Scratch 3.0 と同じものです。
-
-## 拡張機能 / メッシュ
-
-このカテゴリのブロックはスモウルビー独自のものです。この拡張機能を使ったプログラムは Scratch 3.0 では動作しません。
-
-## 拡張機能 / スモウルボットS1
-
-このカテゴリのブロックはスモウルビー独自のものです。この拡張機能を使ったプログラムは Scratch 3.0 では動作しません。
-
-## 拡張機能 / micro:bit MORE v0.4.3
-
-このカテゴリのブロックは [Microbit More](https://lab.yengawa.com/project/scratch-microbit-more/) を利用しています。この拡張機能を使ったプログラムは Scratch 3.0 では動作しません。
-
-| ID | ブロック | Ruby |
-| --- | --- | ---  |
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
 | CONTROL_FOREVER | ずっと |
 | CONTROL_REPEAT | %1 回繰り返す |
 | CONTROL_IF | もし %1 なら |
@@ -213,78 +230,49 @@
 | CONTROL_INCRCOUNTER | カウンターに足す |
 | CONTROL_CLEARCOUNTER | カウンターをクリアする |
 | CONTROL_ALLATONCE | 一斉に |
-| DATA_SETVARIABLETO | %1 を %2 にする |
-| DATA_CHANGEVARIABLEBY | %1 を %2 ずつ変える |
-| DATA_SHOWVARIABLE | 変数 %1 を表示する |
-| DATA_HIDEVARIABLE | 変数 %1 を隠す |
-| DATA_ADDTOLIST | %1 を %2 に追加する |
-| DATA_DELETEOFLIST | %2 の %1 番目を削除する |
-| DATA_DELETEALLOFLIST | %1のすべてを削除する |
-| DATA_INSERTATLIST | %3 の %2 番目に %1 を挿入する |
-| DATA_REPLACEITEMOFLIST | %2 の %1 番目を %3 で置き換える |
-| DATA_ITEMOFLIST | %2 の %1 番目 |
-| DATA_ITEMNUMOFLIST | %2中の%1の場所 |
-| DATA_LENGTHOFLIST | %1 の長さ |
-| DATA_LISTCONTAINSITEM | %1 に %2 が含まれる |
-| DATA_SHOWLIST | リスト %1 を表示する |
-| DATA_HIDELIST | リスト %1 を隠す |
-| DATA_INDEX_ALL | すべて |
-| DATA_INDEX_LAST | 最後 |
-| DATA_INDEX_RANDOM | 乱数 |
-| EVENT_WHENFLAGCLICKED | %1 が押されたとき |
-| EVENT_WHENTHISSPRITECLICKED | このスプライトが押されたとき |
-| EVENT_WHENSTAGECLICKED | ステージが押されたとき |
-| EVENT_WHENTOUCHINGOBJECT | このスプライトが %1 に触れたとき |
-| EVENT_WHENBROADCASTRECEIVED | %1 を受け取ったとき |
-| EVENT_WHENBACKDROPSWITCHESTO | 背景が %1 になったとき |
-| EVENT_WHENGREATERTHAN | %1 > %2 のとき |
-| EVENT_WHENGREATERTHAN_TIMER | タイマー |
-| EVENT_WHENGREATERTHAN_LOUDNESS | 音量 |
-| EVENT_BROADCAST | %1 を送る |
-| EVENT_BROADCASTANDWAIT | %1 を送って待つ |
-| EVENT_WHENKEYPRESSED | %1 キーが押されたとき |
-| EVENT_WHENKEYPRESSED_SPACE | スペース |
-| EVENT_WHENKEYPRESSED_LEFT | 左向き矢印 |
-| EVENT_WHENKEYPRESSED_RIGHT | 右向き矢印 |
-| EVENT_WHENKEYPRESSED_DOWN | 下向き矢印 |
-| EVENT_WHENKEYPRESSED_UP | 上向き矢印 |
-| EVENT_WHENKEYPRESSED_ANY | どれかの |
-| OPERATORS_ADD | %1 + %2 |
-| OPERATORS_SUBTRACT | %1 - %2 |
-| OPERATORS_MULTIPLY | %1 * %2 |
-| OPERATORS_DIVIDE | %1 / %2 |
-| OPERATORS_RANDOM | %1 から %2 までの乱数 |
-| OPERATORS_GT | %1 > %2 |
-| OPERATORS_LT | %1 < %2 |
-| OPERATORS_EQUALS | %1 = %2 |
-| OPERATORS_AND | %1 かつ %2 |
-| OPERATORS_OR | %1 または %2 |
-| OPERATORS_NOT | %1 ではない |
-| OPERATORS_JOIN | %1 と %2 |
-| OPERATORS_JOIN_APPLE | りんご |
-| OPERATORS_JOIN_BANANA | バナナ |
-| OPERATORS_LETTEROF | %2 の %1 番目の文字 |
-| OPERATORS_LETTEROF_APPLE | り |
-| OPERATORS_LENGTH | %1 の長さ |
-| OPERATORS_CONTAINS | %1 に %2 が含まれる |
-| OPERATORS_MOD | %1 を %2 で割った余り |
-| OPERATORS_ROUND | %1 を四捨五入 |
-| OPERATORS_MATHOP | %2 の %1 |
-| OPERATORS_MATHOP_ABS | 絶対値 |
-| OPERATORS_MATHOP_FLOOR | 切り下げ |
-| OPERATORS_MATHOP_CEILING | 切り上げ |
-| OPERATORS_MATHOP_SQRT | 平方根 |
-| OPERATORS_MATHOP_SIN | sin |
-| OPERATORS_MATHOP_COS | cos |
-| OPERATORS_MATHOP_TAN | tan |
-| OPERATORS_MATHOP_ASIN | asin |
-| OPERATORS_MATHOP_ACOS | acos |
-| OPERATORS_MATHOP_ATAN | atan |
-| OPERATORS_MATHOP_LN | ln |
-| OPERATORS_MATHOP_LOG | log |
-| OPERATORS_MATHOP_EEXP | e ^ |
-| OPERATORS_MATHOP_10EXP | 10 ^ |
-| PROCEDURES_DEFINITION | 定義 %1 |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+sleep(1)
+10.times do
+end
+loop do
+end
+
+if false
+end
+if false
+else
+end
+wait until false
+until false
+end
+stop("all")
+
+stop("this script")
+
+stop("other scripts in sprite")
+
+self.when(:start_as_a_clone) do
+end
+
+create_clone("_myself_")
+create_clone("Abby")
+delete_this_clone
+```
+
+## 調べる
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
 | SENSING_TOUCHINGOBJECT | %1 に触れた |
 | SENSING_TOUCHINGOBJECT_POINTER | マウスのポインター |
 | SENSING_TOUCHINGOBJECT_EDGE | 端 |
@@ -328,18 +316,320 @@
 | SENSING_DAYSSINCE2000 | 2000年からの日数 |
 | SENSING_USERNAME | ユーザー名 |
 | SENSING_USERID | ユーザーID |
-| SOUND_PLAY | %1 の音を鳴らす |
-| SOUND_PLAYUNTILDONE | 終わるまで %1 の音を鳴らす |
-| SOUND_STOPALLSOUNDS | すべての音を止める |
-| SOUND_SETEFFECTO | %1 の効果を %2 にする |
-| SOUND_CHANGEEFFECTBY | %1 の効果を %2 ずつ変える |
-| SOUND_CLEAREFFECTS | 音の効果をなくす |
-| SOUND_EFFECTS_PITCH | ピッチ |
-| SOUND_EFFECTS_PAN | 左右にパン |
-| SOUND_CHANGEVOLUMEBY | 音量を %1 ずつ変える |
-| SOUND_SETVOLUMETO | 音量を %1 %にする |
-| SOUND_VOLUME | 音量 |
-| SOUND_RECORD | 録音... |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+touching?("_mouse_")
+
+touching?("_edge_")
+
+touching?("Abby")
+
+touching_color?("#f0765e")
+
+color_is_touching_color?("#da343f", "#3dd46a")
+
+distance("_mouse_")
+
+distance("Abby")
+
+ask("What's your name?")
+
+answer
+
+Keyboard.pressed?("space")
+
+Mouse.down?
+
+Mouse.x
+
+Mouse.y
+
+self.drag_mode = "draggable"
+self.drag_mode = "not draggable"
+
+loudness
+
+Timer.value
+
+Timer.reset
+
+stage.backdrop_number
+
+sprite("Abby").y
+
+stage.backdrop_name
+
+stage.volume
+
+stage.variable("my variable")
+
+sprite("Abby").x
+
+sprite("Abby").direction
+
+sprite("Abby").costume_number
+
+sprite("Abby").costume_name
+
+sprite("Abby").size
+
+sprite("Abby").volume
+
+Time.now.year
+
+Time.now.month
+
+Time.now.day
+
+Time.now.wday + 1
+
+Time.now.hour
+
+Time.now.min
+
+Time.now.sec
+
+days_since_2000
+
+user_name
+```
+
+## 演算
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| OPERATORS_ADD | %1 + %2 |
+| OPERATORS_SUBTRACT | %1 - %2 |
+| OPERATORS_MULTIPLY | %1 * %2 |
+| OPERATORS_DIVIDE | %1 / %2 |
+| OPERATORS_RANDOM | %1 から %2 までの乱数 |
+| OPERATORS_GT | %1 > %2 |
+| OPERATORS_LT | %1 < %2 |
+| OPERATORS_EQUALS | %1 = %2 |
+| OPERATORS_AND | %1 かつ %2 |
+| OPERATORS_OR | %1 または %2 |
+| OPERATORS_NOT | %1 ではない |
+| OPERATORS_JOIN | %1 と %2 |
+| OPERATORS_JOIN_APPLE | りんご |
+| OPERATORS_JOIN_BANANA | バナナ |
+| OPERATORS_LETTEROF | %2 の %1 番目の文字 |
+| OPERATORS_LETTEROF_APPLE | り |
+| OPERATORS_LENGTH | %1 の長さ |
+| OPERATORS_CONTAINS | %1 に %2 が含まれる |
+| OPERATORS_MOD | %1 を %2 で割った余り |
+| OPERATORS_ROUND | %1 を四捨五入 |
+| OPERATORS_MATHOP | %2 の %1 |
+| OPERATORS_MATHOP_ABS | 絶対値 |
+| OPERATORS_MATHOP_FLOOR | 切り下げ |
+| OPERATORS_MATHOP_CEILING | 切り上げ |
+| OPERATORS_MATHOP_SQRT | 平方根 |
+| OPERATORS_MATHOP_SIN | sin |
+| OPERATORS_MATHOP_COS | cos |
+| OPERATORS_MATHOP_TAN | tan |
+| OPERATORS_MATHOP_ASIN | asin |
+| OPERATORS_MATHOP_ACOS | acos |
+| OPERATORS_MATHOP_ATAN | atan |
+| OPERATORS_MATHOP_LN | ln |
+| OPERATORS_MATHOP_LOG | log |
+| OPERATORS_MATHOP_EEXP | e ^ |
+| OPERATORS_MATHOP_10EXP | 10 ^ |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+0 + 0
+
+0 - 0
+
+0 * 0
+
+0 / 0.0
+
+rand(1..10)
+
+"" > 50
+
+"" < 50
+
+"" == 50
+
+false && false
+
+false || false
+
+!false
+
+"apple " + "banana"
+
+"apple"[0]
+
+"apple".length
+
+"apple".include?("a")
+
+0 % 0
+
+0.round
+
+0.abs
+
+0.floor
+
+0.ceil
+
+Math.sqrt(0)
+
+Math.sin(0)
+
+Math.cos(0)
+
+Math.tan(0)
+
+Math.asin(0)
+
+Math.acos(0)
+
+Math.atan(0)
+
+Math.log(0)
+
+Math.log10(0)
+
+Math::E ** 0
+
+10 ** 0
+```
+
+## 変数
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| DATA_SETVARIABLETO | %1 を %2 にする |
+| DATA_CHANGEVARIABLEBY | %1 を %2 ずつ変える |
+| DATA_SHOWVARIABLE | 変数 %1 を表示する |
+| DATA_HIDEVARIABLE | 変数 %1 を隠す |
+| DATA_ADDTOLIST | %1 を %2 に追加する |
+| DATA_DELETEOFLIST | %2 の %1 番目を削除する |
+| DATA_DELETEALLOFLIST | %1のすべてを削除する |
+| DATA_INSERTATLIST | %3 の %2 番目に %1 を挿入する |
+| DATA_REPLACEITEMOFLIST | %2 の %1 番目を %3 で置き換える |
+| DATA_ITEMOFLIST | %2 の %1 番目 |
+| DATA_ITEMNUMOFLIST | %2中の%1の場所 |
+| DATA_LENGTHOFLIST | %1 の長さ |
+| DATA_LISTCONTAINSITEM | %1 に %2 が含まれる |
+| DATA_SHOWLIST | リスト %1 を表示する |
+| DATA_HIDELIST | リスト %1 を隠す |
+| DATA_INDEX_ALL | すべて |
+| DATA_INDEX_LAST | 最後 |
+| DATA_INDEX_RANDOM | 乱数 |
+| NEW_LIST | リストを作る |
+| NEW_LIST_TITLE | 新しいリスト名: |
+| LIST_MODAL_TITLE | 新しいリスト |
+| LIST_ALREADY_EXISTS | リスト\ |
+| RENAME_LIST_TITLE | リスト\ |
+| RENAME_LIST_MODAL_TITLE | リスト名を変更 |
+| DEFAULT_LIST_ITEM | なにか |
+| DELETE_LIST | リスト「%1」を削除する |
+| RENAME_LIST | リスト名を変更 |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+$my_variable = 0
+@sprite_only_variable = 0
+$my_variable += 1
+@sprite_only_variable += 1
+show_variable("$my_variable")
+show_variable("@sprite_only_variable")
+hide_variable("$my_variable")
+hide_variable("@sprite_only_variable")
+
+$my_variable
+
+@sprite_only_variable
+
+list("$my_list")
+
+list("$sprite_only_list")
+
+list("$my_list").push("thing")
+list("$sprite_only_list").push("thing")
+list("$my_list").delete_at(1)
+list("$sprite_only_list").delete_at(1)
+list("$my_list").clear
+list("$sprite_only_list").clear
+list("$my_list").insert(1, "thing")
+list("$sprite_only_list").insert(1, "thing")
+list("$my_list")[1] = "thing"
+list("$sprite_only_list")[1] = "thing"
+
+list("$my_list")[1]
+
+list("$sprite_only_list")[1]
+
+list("$my_list").index("thing")
+
+list("$sprite_only_list").index("thing")
+
+list("$my_list").length
+
+list("$sprite_only_list").length
+
+list("$my_list").include?("thing")
+
+list("$sprite_only_list").include?("thing")
+
+show_list("$my_list")
+show_list("$sprite_only_list")
+hide_list("$my_list")
+hide_list("$sprite_only_list")
+```
+
+## ブロック定義
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| PROCEDURES_DEFINITION | 定義 %1 |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+def self.block_name
+end
+
+block_name
+```
+
+WIP
+
+| ID | ブロック | Ruby |
+| --- | --- | ---  |
 | DUPLICATE | 複製 |
 | DELETE | 削除 |
 | ADD_COMMENT | コメントを追加 |
@@ -369,121 +659,22 @@
 | DELETE_VARIABLE_CONFIRMATION | 変数\ |
 | CANNOT_DELETE_VARIABLE_PROCEDURE | 変数\ |
 | DELETE_VARIABLE | 変数\ |
-| NEW_PROCEDURE | ブロックを作る |
 | PROCEDURE_ALREADY_EXISTS | 定義\ |
 | PROCEDURE_DEFAULT_NAME | ブロック名 |
 | PROCEDURE_USED | ブロック定義を削除するには、まずそのブロックを使っている箇所を消してください。  |
-| NEW_LIST | リストを作る |
-| NEW_LIST_TITLE | 新しいリスト名: |
-| LIST_MODAL_TITLE | 新しいリスト |
-| LIST_ALREADY_EXISTS | リスト\ |
-| RENAME_LIST_TITLE | リスト\ |
-| RENAME_LIST_MODAL_TITLE | リスト名を変更 |
-| DEFAULT_LIST_ITEM | なにか |
-| DELETE_LIST | リスト「%1」を削除する |
-| RENAME_LIST | リスト名を変更 |
 | NEW_BROADCAST_MESSAGE | 新しいメッセージ |
 | NEW_BROADCAST_MESSAGE_TITLE | 新しいメッセージ名: |
 | BROADCAST_MODAL_TITLE | 新しいメッセージ |
 | DEFAULT_BROADCAST_MESSAGE_NAME | メッセージ1 |
 
-## その他
+## 拡張機能 / 音楽
 
-ここにはリテラルを記述する想定
+このカテゴリのブロックは Scratch 3.0 と同じものです。
 
-| ID | ブロック | Ruby |
-| --- | --- | ---  |
-| boost.color.any | どれかの色 |
-| boost.color.black | 黒 |
-| boost.color.blue | 青 |
-| boost.color.green | 緑 |
-| boost.color.red | 赤 |
-| boost.color.white | 白 |
-| boost.color.yellow | 黄色 |
-| boost.getMotorPosition | モーター[MOTOR_REPORTER_ID]の位置  |
-| boost.getTiltAngle | [TILT_DIRECTION]方向の傾き |
-| boost.motorDirection.backward | あちら向き |
-| boost.motorDirection.forward | こちら向き |
-| boost.motorDirection.reverse | 逆向き |
-| boost.motorOff | モーター[MOTOR_ID]をオフにする |
-| boost.motorOn | モーター[MOTOR_ID]をオンにする |
-| boost.motorOnFor | モーター[MOTOR_ID]を[DURATION]秒間オンにする |
-| boost.motorOnForRotation | モーター[MOTOR_ID]を[ROTATION]回転させる |
-| boost.seeingColor | [COLOR] を見ている？ |
-| boost.setLightHue | ライトの色を[HUE]にする |
-| boost.setMotorDirection | モーター[MOTOR_ID]の向きを[MOTOR_DIRECTION]にする |
-| boost.setMotorPower | モーター[MOTOR_ID]の速さを[POWER]%にする  |
-| boost.tiltDirection.any | どれかの向き |
-| boost.tiltDirection.down | 下 |
-| boost.tiltDirection.left | 左 |
-| boost.tiltDirection.right | 右 |
-| boost.tiltDirection.up | 上 |
-| boost.whenColor | [COLOR] を見たとき |
-| boost.whenTilted | [TILT_DIRECTION_ANY]に傾いたとき |
-| ev3.beepNote | [NOTE]の音符を[TIME]秒鳴らす |
-| ev3.buttonPressed | ボタン[PORT]が押された |
-| ev3.getBrightness | 明るさ |
-| ev3.getDistance | 距離 |
-| ev3.getMotorPosition | モーター[PORT]の位置 |
-| ev3.motorSetPower | モーター[PORT]のパワーを[POWER]%にする |
-| ev3.motorTurnClockwise | モーター[PORT]をこちら向きに[TIME]秒間回す |
-| ev3.motorTurnCounterClockwise | モーター[PORT]をあちら向きに[TIME]秒間回す |
-| ev3.whenBrightnessLessThan | 明るさ < [DISTANCE]のとき |
-| ev3.whenButtonPressed | ボタン[PORT]が押されたとき |
-| ev3.whenDistanceLessThan | 距離 < [DISTANCE]のとき |
-| gdxfor.getAcceleration | [DIRECTION]方向への加速度 |
-| gdxfor.getForce | force |
-| gdxfor.getSpin | [DIRECTION]回転のはやさ |
-| gdxfor.getTilt | [TILT]方向の傾き |
-| gdxfor.isFreeFalling | 落下中 |
-| gdxfor.isTilted | [TILT]に傾いた |
-| gdxfor.pulled | 引かれた |
-| gdxfor.pushed | 押された |
-| gdxfor.shaken | 振られた |
-| gdxfor.startedFalling | 落下を始めた |
-| gdxfor.tiltDirectionMenu.any | どれかの向き |
-| gdxfor.tiltDirectionMenu.back | 後ろ |
-| gdxfor.tiltDirectionMenu.front | 前 |
-| gdxfor.tiltDirectionMenu.left | 左 |
-| gdxfor.tiltDirectionMenu.right | 右 |
-| gdxfor.turnedFaceDown | 表面が下 |
-| gdxfor.turnedFaceUp | 表面が上 |
-| gdxfor.whenForcePushedOrPulled | force sensorが[PUSH_PULL]とき |
-| gdxfor.whenGesture | [GESTURE]とき |
-| gdxfor.whenTilted | [TILT]に傾いたとき |
-| makeymakey.downArrow | 下向き矢印 |
-| makeymakey.downArrowShort | 下 |
-| makeymakey.leftArrow | 左向き矢印 |
-| makeymakey.leftArrowShort | 左 |
-| makeymakey.rightArrow | 右向き矢印 |
-| makeymakey.rightArrowShort | 右 |
-| makeymakey.spaceKey | スペース |
-| makeymakey.upArrow | 上向き矢印 |
-| makeymakey.upArrowShort | 上 |
-| makeymakey.whenKeyPressed | [KEY]キーが押されたとき |
-| makeymakey.whenKeysPressedInOrder | [SEQUENCE]が順番に押されたとき |
-| microbit.buttonsMenu.any | どれかの |
-| microbit.clearDisplay | 画面を消す |
-| microbit.defaultTextToDisplay | Hello! |
-| microbit.displaySymbol | [MATRIX]を表示する |
-| microbit.displayText | [TEXT]を表示する |
-| microbit.gesturesMenu.jumped | ジャンプした |
-| microbit.gesturesMenu.moved | 動いた |
-| microbit.gesturesMenu.shaken | 振られた |
-| microbit.isButtonPressed | ボタン[BTN]が押された |
-| microbit.isTilted | [DIRECTION]に傾いた |
-| microbit.pinStateMenu.off | 切 |
-| microbit.pinStateMenu.on | 入 |
-| microbit.tiltAngle | [DIRECTION]方向の傾き |
-| microbit.tiltDirectionMenu.any | どれかの向き |
-| microbit.tiltDirectionMenu.back | 後ろ |
-| microbit.tiltDirectionMenu.front | 前 |
-| microbit.tiltDirectionMenu.left | 左 |
-| microbit.tiltDirectionMenu.right | 右 |
-| microbit.whenButtonPressed | ボタン[BTN]が押されたとき |
-| microbit.whenGesture | [GESTURE]とき |
-| microbit.whenPinConnected | ピン[PIN]がつながったとき |
-| microbit.whenTilted | [DIRECTION]に傾いたとき |
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
 | music.categoryName | 音楽 |
 | music.changeTempo | テンポを[TEMPO]ずつ変える |
 | music.drumBass | (2) バスドラム |
@@ -533,6 +724,23 @@
 | music.restForBeats | [BEATS]拍休む |
 | music.setInstrument | 楽器を[INSTRUMENT]にする |
 | music.setTempo | テンポを[TEMPO]にする |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / ペン
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
 | pen.categoryName | ペン |
 | pen.changeColorParam | ペンの[COLOR_PARAM]を[VALUE]ずつ変える |
 | pen.changeHue | ペンの色を[HUE]ずつ変える |
@@ -551,25 +759,23 @@
 | pen.setShade | ペンの濃さを[SHADE]にする |
 | pen.setSize | ペンの太さを[SIZE]にする |
 | pen.stamp | スタンプ |
-| speech.defaultWhenIHearValue | 行こう |
-| speech.extensionName | 音声認識 |
-| speech.listenAndWait | 聞いて |
-| speech.speechReporter | 音声 |
-| speech.whenIHear | [PHRASE]を聞いたとき |
-| text2speech.alto | アルト |
-| text2speech.categoryName | 音声合成 |
-| text2speech.defaultTextToSpeak | こんにちは |
-| text2speech.giant | 巨人 |
-| text2speech.kitten | 子猫 |
-| text2speech.setLanguageBlock | 言語を[LANGUAGE]にする |
-| text2speech.setVoiceBlock | 声を[VOICE]にする |
-| text2speech.speakAndWaitBlock | [WORDS]としゃべる |
-| text2speech.squeak | ねずみ |
-| text2speech.tenor | テノール |
-| translate.categoryName | 翻訳 |
-| translate.defaultTextToTranslate | こんにちは |
-| translate.translateBlock | [WORDS]を[LANGUAGE]に翻訳する |
-| translate.viewerLanguage | 言語 |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / ビデオモーションセンサー
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
 | videoSensing.categoryName | ビデオモーションセンサー |
 | videoSensing.direction | 向き |
 | videoSensing.motion | モーション |
@@ -582,6 +788,209 @@
 | videoSensing.videoOn | [SUBJECT]のビデオの[ATTRIBUTE] |
 | videoSensing.videoToggle | ビデオを[VIDEO_STATE]にする |
 | videoSensing.whenMotionGreaterThan | ビデオモーション > [REFERENCE]のとき |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / 音声合成
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| text2speech.alto | アルト |
+| text2speech.categoryName | 音声合成 |
+| text2speech.defaultTextToSpeak | こんにちは |
+| text2speech.giant | 巨人 |
+| text2speech.kitten | 子猫 |
+| text2speech.setLanguageBlock | 言語を[LANGUAGE]にする |
+| text2speech.setVoiceBlock | 声を[VOICE]にする |
+| text2speech.speakAndWaitBlock | [WORDS]としゃべる |
+| text2speech.squeak | ねずみ |
+| text2speech.tenor | テノール |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / 翻訳
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| translate.categoryName | 翻訳 |
+| translate.defaultTextToTranslate | こんにちは |
+| translate.translateBlock | [WORDS]を[LANGUAGE]に翻訳する |
+| translate.viewerLanguage | 言語 |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / Makey Makey
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| makeymakey.downArrow | 下向き矢印 |
+| makeymakey.downArrowShort | 下 |
+| makeymakey.leftArrow | 左向き矢印 |
+| makeymakey.leftArrowShort | 左 |
+| makeymakey.rightArrow | 右向き矢印 |
+| makeymakey.rightArrowShort | 右 |
+| makeymakey.spaceKey | スペース |
+| makeymakey.upArrow | 上向き矢印 |
+| makeymakey.upArrowShort | 上 |
+| makeymakey.whenKeyPressed | [KEY]キーが押されたとき |
+| makeymakey.whenKeysPressedInOrder | [SEQUENCE]が順番に押されたとき |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / micro:bit
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| microbit.buttonsMenu.any | どれかの |
+| microbit.clearDisplay | 画面を消す |
+| microbit.defaultTextToDisplay | Hello! |
+| microbit.displaySymbol | [MATRIX]を表示する |
+| microbit.displayText | [TEXT]を表示する |
+| microbit.gesturesMenu.jumped | ジャンプした |
+| microbit.gesturesMenu.moved | 動いた |
+| microbit.gesturesMenu.shaken | 振られた |
+| microbit.isButtonPressed | ボタン[BTN]が押された |
+| microbit.isTilted | [DIRECTION]に傾いた |
+| microbit.pinStateMenu.off | 切 |
+| microbit.pinStateMenu.on | 入 |
+| microbit.tiltAngle | [DIRECTION]方向の傾き |
+| microbit.tiltDirectionMenu.any | どれかの向き |
+| microbit.tiltDirectionMenu.back | 後ろ |
+| microbit.tiltDirectionMenu.front | 前 |
+| microbit.tiltDirectionMenu.left | 左 |
+| microbit.tiltDirectionMenu.right | 右 |
+| microbit.whenButtonPressed | ボタン[BTN]が押されたとき |
+| microbit.whenGesture | [GESTURE]とき |
+| microbit.whenPinConnected | ピン[PIN]がつながったとき |
+| microbit.whenTilted | [DIRECTION]に傾いたとき |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / LEGO MINDSTORMS EV3
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| ev3.beepNote | [NOTE]の音符を[TIME]秒鳴らす |
+| ev3.buttonPressed | ボタン[PORT]が押された |
+| ev3.getBrightness | 明るさ |
+| ev3.getDistance | 距離 |
+| ev3.getMotorPosition | モーター[PORT]の位置 |
+| ev3.motorSetPower | モーター[PORT]のパワーを[POWER]%にする |
+| ev3.motorTurnClockwise | モーター[PORT]をこちら向きに[TIME]秒間回す |
+| ev3.motorTurnCounterClockwise | モーター[PORT]をあちら向きに[TIME]秒間回す |
+| ev3.whenBrightnessLessThan | 明るさ < [DISTANCE]のとき |
+| ev3.whenButtonPressed | ボタン[PORT]が押されたとき |
+| ev3.whenDistanceLessThan | 距離 < [DISTANCE]のとき |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / LEGO BOOST
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| boost.color.any | どれかの色 |
+| boost.color.black | 黒 |
+| boost.color.blue | 青 |
+| boost.color.green | 緑 |
+| boost.color.red | 赤 |
+| boost.color.white | 白 |
+| boost.color.yellow | 黄色 |
+| boost.getMotorPosition | モーター[MOTOR_REPORTER_ID]の位置  |
+| boost.getTiltAngle | [TILT_DIRECTION]方向の傾き |
+| boost.motorDirection.backward | あちら向き |
+| boost.motorDirection.forward | こちら向き |
+| boost.motorDirection.reverse | 逆向き |
+| boost.motorOff | モーター[MOTOR_ID]をオフにする |
+| boost.motorOn | モーター[MOTOR_ID]をオンにする |
+| boost.motorOnFor | モーター[MOTOR_ID]を[DURATION]秒間オンにする |
+| boost.motorOnForRotation | モーター[MOTOR_ID]を[ROTATION]回転させる |
+| boost.seeingColor | [COLOR] を見ている？ |
+| boost.setLightHue | ライトの色を[HUE]にする |
+| boost.setMotorDirection | モーター[MOTOR_ID]の向きを[MOTOR_DIRECTION]にする |
+| boost.setMotorPower | モーター[MOTOR_ID]の速さを[POWER]%にする  |
+| boost.tiltDirection.any | どれかの向き |
+| boost.tiltDirection.down | 下 |
+| boost.tiltDirection.left | 左 |
+| boost.tiltDirection.right | 右 |
+| boost.tiltDirection.up | 上 |
+| boost.whenColor | [COLOR] を見たとき |
+| boost.whenTilted | [TILT_DIRECTION_ANY]に傾いたとき |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+## 拡張機能 / LEGO Education WeDo 2.0
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
 | wedo2.getDistance | 距離 |
 | wedo2.getTiltAngle | [TILT_DIRECTION]方向の傾き |
 | wedo2.isTilted | [TILT_DIRECTION_ANY]に傾いた |
@@ -606,3 +1015,105 @@
 | wedo2.tiltDirection.up | 上 |
 | wedo2.whenDistance | 距離[OP][REFERENCE]のとき |
 | wedo2.whenTilted | [TILT_DIRECTION_ANY]に傾いたと |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / Go Direct Force & Acceleration
+
+このカテゴリのブロックは Scratch 3.0 と同じものです。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+| gdxfor.getAcceleration | [DIRECTION]方向への加速度 |
+| gdxfor.getForce | force |
+| gdxfor.getSpin | [DIRECTION]回転のはやさ |
+| gdxfor.getTilt | [TILT]方向の傾き |
+| gdxfor.isFreeFalling | 落下中 |
+| gdxfor.isTilted | [TILT]に傾いた |
+| gdxfor.pulled | 引かれた |
+| gdxfor.pushed | 押された |
+| gdxfor.shaken | 振られた |
+| gdxfor.startedFalling | 落下を始めた |
+| gdxfor.tiltDirectionMenu.any | どれかの向き |
+| gdxfor.tiltDirectionMenu.back | 後ろ |
+| gdxfor.tiltDirectionMenu.front | 前 |
+| gdxfor.tiltDirectionMenu.left | 左 |
+| gdxfor.tiltDirectionMenu.right | 右 |
+| gdxfor.turnedFaceDown | 表面が下 |
+| gdxfor.turnedFaceUp | 表面が上 |
+| gdxfor.whenForcePushedOrPulled | force sensorが[PUSH_PULL]とき |
+| gdxfor.whenGesture | [GESTURE]とき |
+| gdxfor.whenTilted | [TILT]に傾いたとき |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / メッシュ
+
+このカテゴリのブロックはスモウルビー独自のものです。この拡張機能を使ったプログラムは Scratch 3.0 では動作しません。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / スモウルボットS1
+
+このカテゴリのブロックはスモウルビー独自のものです。この拡張機能を使ったプログラムは Scratch 3.0 では動作しません。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+## 拡張機能 / micro:bit MORE v0.4.3
+
+このカテゴリのブロックは [Microbit More](https://lab.yengawa.com/project/scratch-microbit-more/) を利用しています。この拡張機能を使ったプログラムは Scratch 3.0 では動作しません。
+
+ブロックとRubyの命令やリテラルとの対応は以下です。
+
+| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
+| ---                           | ---                                     | ---                                 | ---   | ---   |
+
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+
+| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
+| ---                                    | ---              | ---                   | ---   | ---   |
+
+```ruby
+```
+
+
+## その他
+
+ここにはリテラルを記述する想定
+
