@@ -731,6 +731,14 @@ WIP
 | ---                                    | ---              | ---                   | ---   | ---   |
 
 ```ruby
+play_drum(drum: 1, beats: 0.25)
+rest(0.25)
+play_note(note: 60, beats: 0.25)
+self.instrument = 1
+self.tempo = 60
+self.tempo += 20
+
+tempo
 ```
 
 ## 拡張機能 / ペン
@@ -766,6 +774,18 @@ WIP
 | ---                                    | ---              | ---                   | ---   | ---   |
 
 ```ruby
+pen_clear
+pen_stamp
+pen_down
+pen_up
+self.pen_color = "#c11318"
+self.pen_color += 10
+self.pen_saturation += 10
+self.pen_brightness += 10
+self.pen_transparency += 10
+self.pen_color = 50
+self.pen_size += 1
+self.pen_size = 1
 ```
 
 ## 拡張機能 / ビデオモーションセンサー
@@ -795,6 +815,21 @@ WIP
 | ---                                    | ---              | ---                   | ---   | ---   |
 
 ```ruby
+self.when(:video_motion_greater_than, 10) do
+end
+
+video_motion
+
+video_turn("on")
+video_turn("off")
+video_turn("on-flipped")
+self.video_transparency = 50
+
+video_direction
+
+stage.video_motion
+
+stage.video_direction
 ```
 
 ## 拡張機能 / 音声合成
@@ -822,6 +857,15 @@ WIP
 | ---                                    | ---              | ---                   | ---   | ---   |
 
 ```ruby
+text2speech_speak("hello")
+self.text2speech_voice = "ALTO"
+self.text2speech_voice = "TENOR"
+self.text2speech_voice = "SQUEAK"
+self.text2speech_voice = "GIANT"
+self.text2speech_voice = "KITTEN"
+self.text2speech_language = "en"
+self.text2speech_language = "ja"
+self.text2speech_language = "de"
 ```
 
 ## 拡張機能 / 翻訳
@@ -843,6 +887,11 @@ WIP
 | ---                                    | ---              | ---                   | ---   | ---   |
 
 ```ruby
+translate("こんにちは", "cy")
+
+translate("こんにちは", "en")
+
+language
 ```
 
 ## 拡張機能 / Makey Makey
@@ -871,6 +920,17 @@ WIP
 | ---                                    | ---              | ---                   | ---   | ---   |
 
 ```ruby
+self.when(:makey_key_pressed, "SPACE") do
+end
+
+self.when(:makey_pressed_in_oder, "LEFT UP RIGHT") do
+end
+
+self.when(:makey_pressed_in_oder, "RIGHT UP LEFT") do
+end
+
+self.when(:makey_key_pressed, "w") do
+end
 ```
 
 ## 拡張機能 / micro:bit
@@ -910,6 +970,63 @@ WIP
 | ---                                    | ---              | ---                   | ---   | ---   |
 
 ```ruby
+self.when(:microbit_button_pressed, "A") do
+end
+
+self.when(:microbit_button_pressed, "B") do
+end
+
+self.when(:microbit_button_pressed, "any") do
+end
+
+microbit.button_pressed?("A")
+
+self.when(:microbit_gesture, "moved") do
+end
+
+self.when(:microbit_gesture, "shaken") do
+end
+
+self.when(:microbit_gesture, "jumped") do
+end
+
+microbit.display(
+  ".1.1.",
+  "1.1.1",
+  "1...1",
+  ".1.1.",
+  "..1.."
+)
+microbit.display_text("Hello!")
+microbit.clear_display
+
+self.when(:microbit_tilted, "any") do
+end
+
+self.when(:microbit_tilted, "front") do
+end
+
+self.when(:microbit_tilted, "back") do
+end
+
+self.when(:microbit_tilted, "left") do
+end
+
+self.when(:microbit_tilted, "right") do
+end
+
+microbit.tilted?("any")
+
+microbit.tilt_angle("front")
+
+self.when(:microbit_pin_connected, 0) do
+end
+
+self.when(:microbit_pin_connected, 1) do
+end
+
+self.when(:microbit_pin_connected, 2) do
+end
 ```
 
 ## 拡張機能 / LEGO MINDSTORMS EV3
@@ -1076,6 +1193,7 @@ WIP
 | ---                                    | ---              | ---                   | ---   | ---   |
 
 ```ruby
+mesh_sensor_value(" ")
 ```
 
 ## 拡張機能 / スモウルボットS1
