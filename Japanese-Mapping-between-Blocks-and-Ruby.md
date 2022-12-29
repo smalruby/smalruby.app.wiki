@@ -3,7 +3,7 @@
 ここではスモウルビーのブロックに対応するRubyの命令を説明します。
 例えば、スモウルビーの `(10) 歩動かす` ブロックは、Rubyの `move(10)` という命令に対応します。
 
-また、ブロックとRubyの相互変換は開発中であるため、いくつかまだ対応していないものがあります。ブロックからRubyの命令に変換できるものは「ブロック→Ruby」を○に、また、Rubyの命令からブロックに変換できるものは「Ruby→ブロック」を○にしています。
+また、ブロックとRubyの相互変換は開発中であるため、いくつかまだ対応していないものがあります。ブロックからRubyの命令に変換できるものは「ブ→R」を○に、また、Rubyの命令からブロックに変換できるものは「R→ブ」を○にしています。
 
 なお、スモウルビーで扱えるRubyの命令には制限があります。このページに挙げたスモウルビーのブロックに対応するものしか使うことができません。例えば、 `class` でクラスを定義することはできません。
 
@@ -13,26 +13,26 @@
 
 ブロックとRubyの命令との対応は以下です。
 
-| ID                        | ブロック                                     | Ruby                                 | ブロック→Ruby | Ruby→ブロック |
-| ---                       | ---                                          | ---                                  | ---           | ---           |
-| `MOTION_MOVESTEPS`        | (10) 歩動かす                                | `move(10)`                           | ○             | ○             |
-| `MOTION_TURNLEFT`         | 時計回りに (15) 度回す                       | `turn_right(15)`                     | ○             | ○             |
-| `MOTION_TURNRIGHT`        | 反時計回りに (15) 度回す                     | `turn_left(15)`                      | ○             | ○             |
-| `MOTION_GOTO`             | (どこかの場所▼) へ行く                      | `go_to("_random_")`                  | ○             | ○             |
-| `MOTION_GOTOXY`           | x座標を (0) 、y座標を (0) にする             | `go_to([0, 0])`                      | ○             | ○             |
-| `MOTION_GLIDETO`          | (1) 秒で (どこかの場所▼) へ行く             | `glide("_random_", secs: 1)`         | ○             | ○             |
-| `MOTION_GLIDESECSTOXY`    | (1) 秒でx座標を (0) に、y座標を (0) に変える | `glide([0, 0], secs: 1)`             | ○             | ○             |
-| `MOTION_POINTINDIRECTION` | (90) 度に向ける                              | `self.direction = 90`                | ○             | ○             |
-| `MOTION_POINTTOWARDS`     | (マウスのポインター▼) へ向ける              | `point_towards("_mouse_")`           | ○             | ○             |
-| `MOTION_CHANGEXBY`        | x座標を (10) ずつ変える                      | `self.x += 10`                       | ○             | ○             |
-| `MOTION_SETX`             | x座標を (0) にする                           | `self.x = 0`                         | ○             | ○             |
-| `MOTION_CHANGEYBY`        | y座標を (10) ずつ変える                      | `self.y += 10`                       | ○             | ○             |
-| `MOTION_SETY`             | y座標を (0) にする                           | `self.y = 0`                         | ○             | ○             |
-| `MOTION_IFONEDGEBOUNCE`   | もし端に着いたら、跳ね返る                   | `bounce_if_on_edge`                  | ○             | ○             |
-| `MOTION_SETROTATIONSTYLE` | 回転方法を [左右のみ▼] にする               | `self.rotation_style = "left-right"` | ○             | ○             |
-| `MOTION_XPOSITION`        | x座標                                        | `x`                                  | ○             | ○             |
-| `MOTION_YPOSITION`        | y座標                                        | `y`                                  | ○             | ○             |
-| `MOTION_DIRECTION`        | 向き                                         | `direction`                          | ○             | ○             |
+| ID                        | ブロック                                     | Ruby                                 | ブ→R | R→ブ |
+| ---                       | ---                                          | ---                                  | ---   | ---   |
+| `MOTION_MOVESTEPS`        | (10) 歩動かす                                | `move(10)`                           | ○    | ○    |
+| `MOTION_TURNLEFT`         | 時計回りに (15) 度回す                       | `turn_right(15)`                     | ○    | ○    |
+| `MOTION_TURNRIGHT`        | 反時計回りに (15) 度回す                     | `turn_left(15)`                      | ○    | ○    |
+| `MOTION_GOTO`             | (どこかの場所▼) へ行く                      | `go_to("_random_")`                  | ○    | ○    |
+| `MOTION_GOTOXY`           | x座標を (0) 、y座標を (0) にする             | `go_to([0, 0])`                      | ○    | ○    |
+| `MOTION_GLIDETO`          | (1) 秒で (どこかの場所▼) へ行く             | `glide("_random_", secs: 1)`         | ○    | ○    |
+| `MOTION_GLIDESECSTOXY`    | (1) 秒でx座標を (0) に、y座標を (0) に変える | `glide([0, 0], secs: 1)`             | ○    | ○    |
+| `MOTION_POINTINDIRECTION` | (90) 度に向ける                              | `self.direction = 90`                | ○    | ○    |
+| `MOTION_POINTTOWARDS`     | (マウスのポインター▼) へ向ける              | `point_towards("_mouse_")`           | ○    | ○    |
+| `MOTION_CHANGEXBY`        | x座標を (10) ずつ変える                      | `self.x += 10`                       | ○    | ○    |
+| `MOTION_SETX`             | x座標を (0) にする                           | `self.x = 0`                         | ○    | ○    |
+| `MOTION_CHANGEYBY`        | y座標を (10) ずつ変える                      | `self.y += 10`                       | ○    | ○    |
+| `MOTION_SETY`             | y座標を (0) にする                           | `self.y = 0`                         | ○    | ○    |
+| `MOTION_IFONEDGEBOUNCE`   | もし端に着いたら、跳ね返る                   | `bounce_if_on_edge`                  | ○    | ○    |
+| `MOTION_SETROTATIONSTYLE` | 回転方法を [左右のみ▼] にする               | `self.rotation_style = "left-right"` | ○    | ○    |
+| `MOTION_XPOSITION`        | x座標                                        | `x`                                  | ○    | ○    |
+| `MOTION_YPOSITION`        | y座標                                        | `y`                                  | ○    | ○    |
+| `MOTION_DIRECTION`        | 向き                                         | `direction`                          | ○    | ○    |
 
 選択肢とRubyのリテラルとの対応は以下です。
 
