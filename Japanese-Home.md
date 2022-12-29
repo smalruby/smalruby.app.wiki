@@ -8,6 +8,8 @@
 
 このようにコードタブとRubyタブを使って、ブロックのプログラムとRubyのプログラムを相互に変換することができます。
 
+スモウルビーのブロックとRubyの命令との対応については、 [[こちらのページ|Japanese Mapping between Blocks and Ruby]] をご覧ください。
+
 ***
 
 ※1:一部の拡張機能を利用するためには、[Scratch Link](https://scratch.mit.edu/microbit)のインストールや利用する機器(micro:bit)のセットアップが必要です。
