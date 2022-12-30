@@ -160,196 +160,161 @@
 
 ブロックとRubyの命令やリテラルとの対応は以下です。
 
-| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
-| ---                           | ---                                     | ---                                 | ---   | ---   |
-| CONTROL_FOREVER | ずっと |
-| CONTROL_REPEAT | %1 回繰り返す |
-| CONTROL_IF | もし %1 なら |
-| CONTROL_ELSE | でなければ |
-| CONTROL_STOP | 　 |
-| CONTROL_STOP_ALL | すべてを止める |
-| CONTROL_STOP_THIS | このスクリプトを止める |
-| CONTROL_STOP_OTHER | スプライトの他のスクリプトを止める |
-| CONTROL_WAIT | %1 秒待つ |
-| CONTROL_WAITUNTIL | %1 まで待つ |
-| CONTROL_REPEATUNTIL | %1 まで繰り返す |
-| CONTROL_WHILE | %1 の間繰り返す |
-| CONTROL_FOREACH | %2 の要素を %1 に入れて繰り返す |
-| CONTROL_STARTASCLONE | クローンされたとき |
-| CONTROL_CREATECLONEOF | %1 のクローンを作る |
-| CONTROL_CREATECLONEOF_MYSELF | 自分自身 |
-| CONTROL_DELETETHISCLONE | このクローンを削除する |
-| CONTROL_COUNTER | カウンター |
-| CONTROL_INCRCOUNTER | カウンターに足す |
-| CONTROL_CLEARCOUNTER | カウンターをクリアする |
-| CONTROL_ALLATONCE | 一斉に |
+| ID                      | ブロック                      | Ruby                                       | ブ→R | R→ブ |
+| ---                     | ---                           | ---                                        | ---   | ---   |
+| CONTROL_WAIT            | (1) 秒待つ                    | `sleep(1)`                                 | ○    | ○    |
+| CONTROL_REPEAT          | (10) 回繰り返す               | `10.times do`<br>`end`                     | ○    | ○    |
+| CONTROL_FOREVER         | ずっと                        | `loop do`<br>`end`                         | ○    | ○    |
+| CONTROL_IF              | もし \< \> なら               | `if false`<br>`end`                        | ○    | ○    |
+| CONTROL_ELSE            | でなければ                    | `if false`<br>`else`<br>`end`              | ○    | ○    |
+| CONTROL_WAITUNTIL       | \< \> まで待つ                | `wait until false`                         | ○    | ○    |
+| CONTROL_REPEATUNTIL     | \< \> まで繰り返す            | `until false`<br>`end`                     | ○    | ○    |
+| CONTROL_STOP            | [すべてを止める▼]            | `stop("all")`                              | ○    | ○    |
+| CONTROL_STARTASCLONE    | クローンされたとき            | `self.when(:start_as_a_clone) do`<br>`end` | ○    | ○    |
+| CONTROL_CREATECLONEOF   | (自分自身▼) のクローンを作る | `create_clone("_myself_")`                 | ○    | ○    |
+| CONTROL_DELETETHISCLONE | このクローンを削除する        | `delete_this_clone`                        | ○    | ○    |
 
 選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
 
-| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
-| ---                                    | ---              | ---                   | ---   | ---   |
-
-```ruby
-sleep(1)
-10.times do
-end
-loop do
-end
-
-if false
-end
-if false
-else
-end
-wait until false
-until false
-end
-stop("all")
-
-stop("this script")
-
-stop("other scripts in sprite")
-
-self.when(:start_as_a_clone) do
-end
-
-create_clone("_myself_")
-create_clone("Abby")
-delete_this_clone
-```
+| ID                           | ブロックの選択肢                   | Ruby                        | ブ→R | R→ブ |
+| ---                          | ---                                | ---                         | ---   | ---   |
+| CONTROL_STOP_ALL             | すべてを止める                     | `"all"`                     | ○    | ○    |
+| CONTROL_STOP_THIS            | このスクリプトを止める             | `"this script"`             | ○    | ○    |
+| CONTROL_STOP_OTHER           | スプライトの他のスクリプトを止める | `"other scripts in sprite"` | ○    | ○    |
+| CONTROL_CREATECLONEOF_MYSELF | 自分自身                           | `"_myself_"`                | ○    | ○    |
+| (なし)                       | %スプライト名%                     | `"%スプライト名%"`          | ○    | ○    |
 
 ## 調べる
 
 このカテゴリのブロックは Scratch 3.0 と同じものです。
 
-ブロックとRubyの命令やリテラルとの対応は以下です。
+ブロックとRubyの命令やリテラルとの対応は以下です。 `#f0765e` はカラーコード #f0765e を表しています。
 
-| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
-| ---                           | ---                                     | ---                                 | ---   | ---   |
-| SENSING_TOUCHINGOBJECT | %1 に触れた |
-| SENSING_TOUCHINGOBJECT_POINTER | マウスのポインター |
-| SENSING_TOUCHINGOBJECT_EDGE | 端 |
-| SENSING_TOUCHINGCOLOR | %1 色に触れた |
-| SENSING_COLORISTOUCHINGCOLOR | %1 色が %2 色に触れた |
-| SENSING_DISTANCETO | %1 までの距離 |
-| SENSING_DISTANCETO_POINTER | マウスのポインター |
-| SENSING_ASKANDWAIT | %1 と聞いて待つ |
-| SENSING_ASK_TEXT | あなたの名前は何ですか? |
-| SENSING_ANSWER | 答え |
-| SENSING_KEYPRESSED | %1 キーが押された |
-| SENSING_MOUSEDOWN | マウスが押された |
-| SENSING_MOUSEX | マウスのx座標 |
-| SENSING_MOUSEY | マウスのy座標 |
-| SENSING_SETDRAGMODE | ドラッグ %1 ようにする |
-| SENSING_SETDRAGMODE_DRAGGABLE | できる |
-| SENSING_SETDRAGMODE_NOTDRAGGABLE | できない |
-| SENSING_LOUDNESS | 音量 |
-| SENSING_LOUD | うるさい |
-| SENSING_TIMER | タイマー |
-| SENSING_RESETTIMER | タイマーをリセット |
-| SENSING_OF | %2 の %1 |
-| SENSING_OF_XPOSITION | x座標 |
-| SENSING_OF_YPOSITION | y座標 |
-| SENSING_OF_DIRECTION | 向き |
-| SENSING_OF_COSTUMENUMBER | コスチューム # |
-| SENSING_OF_COSTUMENAME | コスチューム名 |
-| SENSING_OF_SIZE | 大きさ |
-| SENSING_OF_VOLUME | 音量 |
-| SENSING_OF_BACKDROPNUMBER | 背景 # |
-| SENSING_OF_BACKDROPNAME | 背景の名前 |
-| SENSING_OF_STAGE | ステージ |
-| SENSING_CURRENT | 現在の %1 |
-| SENSING_CURRENT_YEAR | 年 |
-| SENSING_CURRENT_MONTH | 月 |
-| SENSING_CURRENT_DATE | 日 |
-| SENSING_CURRENT_DAYOFWEEK | 曜日 |
-| SENSING_CURRENT_HOUR | 時 |
-| SENSING_CURRENT_MINUTE | 分 |
-| SENSING_CURRENT_SECOND | 秒 |
-| SENSING_DAYSSINCE2000 | 2000年からの日数 |
-| SENSING_USERNAME | ユーザー名 |
-| SENSING_USERID | ユーザーID |
+| ID                           | ブロック                               | Ruby                                             | ブ→R | R→ブ |
+| ---                          | ---                                    | ---                                              | ---   | ---   |
+| SENSING_TOUCHINGOBJECT       | (マウスポインター▼) に触れた          | `touching?("_mouse_")`                           |       |       |
+| SENSING_TOUCHINGCOLOR        | (#f0765e) 色に触れた                   | `touching_color?("#f0765e")`                     |       |       |
+| SENSING_COLORISTOUCHINGCOLOR | (#da343f) 色が (#3dd46a) 色に触れた    | `color_is_touching_color?("#da343f", "#3dd46a")` |       |       |
+| SENSING_DISTANCETO           | (マウスポインター▼) までの距離        | `distance("_mouse_")`                            |       |       |
+| SENSING_ASKANDWAIT           | (あなたの名前は何ですか?) と聞いて待つ | `ask("あなたの名前は何ですか?")`                 |       |       |
+| SENSING_ANSWER               | 答え                                   | `answer`                                         |       |       |
+| SENSING_KEYPRESSED           | (スペース▼) キーが押された            | `Keyboard.pressed?("space")`                     |       |       |
+| SENSING_MOUSEDOWN            | マウスが押された                       | `Mouse.down?`                                    |       |       |
+| SENSING_MOUSEX               | マウスのx座標                          | `Mouse.x`                                        |       |       |
+| SENSING_MOUSEY               | マウスのy座標                          | `Mouse.y`                                        |       |       |
+| SENSING_SETDRAGMODE          | ドラッグ [できる▼] ようにする         | `self.drag_mode = "draggable"`                   |       |       |
+| SENSING_LOUDNESS             | 音量                                   | `loudness`                                       |       |       |
+| SENSING_TIMER                | タイマー                               | `Timer.value`                                    |       |       |
+| SENSING_RESETTIMER           | タイマーをリセット                     | `Timer.reset`                                    |       |       |
+| SENSING_OF                   | (ステージ▼) の [背景 #▼]             | `stage.backdrop_number`                          |       |       |
+| SENSING_CURRENT              | 現在の [年▼]                          | `Time.now.year`                                  |       |       |
+| SENSING_DAYSSINCE2000        | 2000年からの日数                       | `days_since_2000`                                |       |       |
+| SENSING_USERNAME             | ユーザー名                             | `user_name`                                      |       |       |
 
 選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
 
-| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
-| ---                                    | ---              | ---                   | ---   | ---   |
+| ID                               | ブロックの選択肢        | Ruby               | ブ→R | R→ブ |
+| ---                              | ---                     | ---                | ---   | ---   |
+| SENSING_TOUCHINGOBJECT_POINTER   | マウスのポインター      |                    |       |       |
+| SENSING_TOUCHINGOBJECT_EDGE      | 端                      |                    |       |       |
+| (なし)                           | %スプライト名%          | `"%スプライト名%"` | ○    | ○    |
+| SENSING_DISTANCETO_POINTER       | マウスのポインター      |                    |       |       |
+| SENSING_ASK_TEXT                 | あなたの名前は何ですか? |                    |       |       |
+| SENSING_SETDRAGMODE_DRAGGABLE    | できる                  |                    |       |       |
+| SENSING_SETDRAGMODE_NOTDRAGGABLE | できない                |                    |       |       |
+| SENSING_OF_XPOSITION             | x座標                   |                    |       |       |
+| SENSING_OF_YPOSITION             | y座標                   |                    |       |       |
+| SENSING_OF_DIRECTION             | 向き                    |                    |       |       |
+| SENSING_OF_COSTUMENUMBER         | コスチューム #          |                    |       |       |
+| SENSING_OF_COSTUMENAME           | コスチューム名          |                    |       |       |
+| SENSING_OF_SIZE                  | 大きさ                  |                    |       |       |
+| SENSING_OF_VOLUME                | 音量                    |                    |       |       |
+| SENSING_OF_BACKDROPNUMBER        | 背景 #                  |                    |       |       |
+| SENSING_OF_BACKDROPNAME          | 背景の名前              |                    |       |       |
+| SENSING_OF_STAGE                 | ステージ                |                    |       |       |
+| SENSING_CURRENT_YEAR             | 年                      |                    |       |       |
+| SENSING_CURRENT_MONTH            | 月                      |                    |       |       |
+| SENSING_CURRENT_DATE             | 日                      |                    |       |       |
+| SENSING_CURRENT_DAYOFWEEK        | 曜日                    |                    |       |       |
+| SENSING_CURRENT_HOUR             | 時                      |                    |       |       |
+| SENSING_CURRENT_MINUTE           | 分                      |                    |       |       |
+| SENSING_CURRENT_SECOND           | 秒                      |                    |       |       |
 
 ```ruby
-touching?("_mouse_")
 
-touching?("_edge_")
 
-touching?("Abby")
+`touching?("_edge_")`
 
-touching_color?("#f0765e")
+`touching?("Abby")`
 
-color_is_touching_color?("#da343f", "#3dd46a")
 
-distance("_mouse_")
 
-distance("Abby")
 
-ask("What's your name?")
 
-answer
 
-Keyboard.pressed?("space")
 
-Mouse.down?
+`distance("Abby")`
 
-Mouse.x
 
-Mouse.y
 
-self.drag_mode = "draggable"
-self.drag_mode = "not draggable"
 
-loudness
 
-Timer.value
 
-Timer.reset
 
-stage.backdrop_number
 
-sprite("Abby").y
 
-stage.backdrop_name
 
-stage.volume
 
-stage.variable("my variable")
 
-sprite("Abby").x
 
-sprite("Abby").direction
 
-sprite("Abby").costume_number
+`self.drag_mode = "not draggable"`
 
-sprite("Abby").costume_name
 
-sprite("Abby").size
 
-sprite("Abby").volume
 
-Time.now.year
 
-Time.now.month
 
-Time.now.day
 
-Time.now.wday + 1
 
-Time.now.hour
 
-Time.now.min
+`sprite("Abby").y`
 
-Time.now.sec
+`stage.backdrop_name`
 
-days_since_2000
+`stage.volume`
 
-user_name
+`stage.variable("my variable")`
+
+`sprite("Abby").x`
+
+`sprite("Abby").direction`
+
+`sprite("Abby").costume_number`
+
+`sprite("Abby").costume_name`
+
+`sprite("Abby").size`
+
+`sprite("Abby").volume`
+
+`Time.now.year`
+
+`Time.now.month`
+
+`Time.now.day`
+
+`Time.now.wday + 1`
+
+`Time.now.hour`
+
+`Time.now.min`
+
+`Time.now.sec`
+
+
+
+
 ```
 
 ## 演算
