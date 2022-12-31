@@ -31,10 +31,6 @@
 -  [[スモウルビーの基本的なブロックとRubyの命令との対応|Japanese Mapping between the basic blocks and Ruby]]
 -  [[スモウルビーの拡張機能のブロックとRubyの命令との対応|Japanese Mapping between the extension blocks and Ruby]]
 
-***
-
-※1:一部の拡張機能を利用するためには、[Scratch Link](https://scratch.mit.edu/microbit)のインストールや利用する機器(micro:bit)のセットアップが必要です。
-
 ## 協力のお願い
 
 スモウルビーのプロジェクトでは、現在、以下の協力をお願いしています。ご興味がある方は contact@smalruby.jp までメールでご連絡ください。
@@ -48,3 +44,7 @@
 - **NPO法人Rubyプログラミング少年団の事務作業をやっていただける方**。
   - 毎月2回程度、会計ソフトウェアを使った会計入力。
   - 毎年2回程度、理事会、総会に関する書類作成。
+
+***
+
+※1:一部の拡張機能を利用するためには、[Scratch Link](https://scratch.mit.edu/microbit)のインストールや利用する機器(micro:bit)のセットアップが必要です。
