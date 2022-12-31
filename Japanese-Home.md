@@ -1,6 +1,6 @@
 # スモウルビー：Smalruby
 
-スモウルビーとは、 [Scratch 3.0](https://scratch.mit.edu)をベースにして開発している[Ruby](https://www.ruby-lang.org/ja/)の文法を学習できるウェブベースのプログラミング環境です。ウェブブラウザで https://smalruby.app にアクセスするだけで無料で利用できます。インストールやバージョンアップは必要ありません(※1)。
+スモウルビーとは、 [Scratch 3.0](https://scratch.mit.edu)をベースにして開発している[Ruby](https://www.ruby-lang.org/ja/)の文法を学習できるウェブベースのプログラミング環境です。 **ウェブブラウザで https://smalruby.app にアクセスするだけで無料で利用できます** 。インストールやバージョンアップは必要ありません(※1)。
 
 ## スモウルビーのゴール
 
@@ -34,3 +34,17 @@
 ***
 
 ※1:一部の拡張機能を利用するためには、[Scratch Link](https://scratch.mit.edu/microbit)のインストールや利用する機器(micro:bit)のセットアップが必要です。
+
+## 協力のお願い
+
+スモウルビーのプロジェクトでは、現在、以下の協力をお願いしています。ご興味がある方は contact@smalruby.jp までメールでご連絡ください。
+
+- スモウルビーの書籍「[小学生から楽しむ きらきらRubyプログラミング](https://amzn.to/3Q9in4q)」を利用して、学校教育の現場でスモウルビーを活用してくださる方。
+  - 書籍を1冊、無料で送付いたします。
+- 1ヶ月に2回程度、 [この手順](https://github.com/smalruby/smalruby3-gui/wiki/merge_scratch-gui_develop) に従って Scratch の最新版に追従していただける方。またはその自動化にチャレンジしていただける方。
+- 拡張機能のブロックのRubyからブロックへの変換機能を開発していただける方。
+  - 仕組みは用意してあるのですが、作業時間が取れないために対応できていません。JavaScriptを使ってRubyのプログラムを解析する処理を作っていただきます。
+  - 修正例: [Makeymakeyのrubyからブロックへの変換完成 #304](https://github.com/smalruby/smalruby3-gui/pull/304/files)
+- **NPO法人Rubyプログラミング少年団の事務作業をやっていただける方**。
+  - 毎月2回程度、会計ソフトウェアを使った会計入力。
+  - 毎年2回程度、理事会、総会に関する書類作成。
