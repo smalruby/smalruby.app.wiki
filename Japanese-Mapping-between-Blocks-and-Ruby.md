@@ -166,7 +166,7 @@
 | CONTROL_REPEAT          | (10) 回繰り返す               | `10.times do`<br>`end`                     | ○    | ○    |
 | CONTROL_FOREVER         | ずっと                        | `loop do`<br>`end`                         | ○    | ○    |
 | CONTROL_IF              | もし \< \> なら               | `if false`<br>`end`                        | ○    | ○    |
-| CONTROL_ELSE            | でなければ                    | `if false`<br>`else`<br>`end`              | ○    | ○    |
+| CONTROL_ELSE            | もし \< \> なら<br>でなければ | `if false`<br>`else`<br>`end`              | ○    | ○    |
 | CONTROL_WAITUNTIL       | \< \> まで待つ                | `wait until false`                         | ○    | ○    |
 | CONTROL_REPEATUNTIL     | \< \> まで繰り返す            | `until false`<br>`end`                     | ○    | ○    |
 | CONTROL_STOP            | [すべてを止める▼]            | `stop("all")`                              | ○    | ○    |
@@ -244,112 +244,39 @@
 
 ブロックとRubyの命令やリテラルとの対応は以下です。
 
-| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
-| ---                           | ---                                     | ---                                 | ---   | ---   |
-| OPERATORS_ADD | %1 + %2 |
-| OPERATORS_SUBTRACT | %1 - %2 |
-| OPERATORS_MULTIPLY | %1 * %2 |
-| OPERATORS_DIVIDE | %1 / %2 |
-| OPERATORS_RANDOM | %1 から %2 までの乱数 |
-| OPERATORS_GT | %1 > %2 |
-| OPERATORS_LT | %1 < %2 |
-| OPERATORS_EQUALS | %1 = %2 |
-| OPERATORS_AND | %1 かつ %2 |
-| OPERATORS_OR | %1 または %2 |
-| OPERATORS_NOT | %1 ではない |
-| OPERATORS_JOIN | %1 と %2 |
-| OPERATORS_JOIN_APPLE | りんご |
-| OPERATORS_JOIN_BANANA | バナナ |
-| OPERATORS_LETTEROF | %2 の %1 番目の文字 |
-| OPERATORS_LETTEROF_APPLE | り |
-| OPERATORS_LENGTH | %1 の長さ |
-| OPERATORS_CONTAINS | %1 に %2 が含まれる |
-| OPERATORS_MOD | %1 を %2 で割った余り |
-| OPERATORS_ROUND | %1 を四捨五入 |
-| OPERATORS_MATHOP | %2 の %1 |
-| OPERATORS_MATHOP_ABS | 絶対値 |
-| OPERATORS_MATHOP_FLOOR | 切り下げ |
-| OPERATORS_MATHOP_CEILING | 切り上げ |
-| OPERATORS_MATHOP_SQRT | 平方根 |
-| OPERATORS_MATHOP_SIN | sin |
-| OPERATORS_MATHOP_COS | cos |
-| OPERATORS_MATHOP_TAN | tan |
-| OPERATORS_MATHOP_ASIN | asin |
-| OPERATORS_MATHOP_ACOS | acos |
-| OPERATORS_MATHOP_ATAN | atan |
-| OPERATORS_MATHOP_LN | ln |
-| OPERATORS_MATHOP_LOG | log |
-| OPERATORS_MATHOP_EEXP | e ^ |
-| OPERATORS_MATHOP_10EXP | 10 ^ |
-
-選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
-
-| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
-| ---                                    | ---              | ---                   | ---   | ---   |
-
-```ruby
-0 + 0
-
-0 - 0
-
-0 * 0
-
-0 / 0.0
-
-rand(1..10)
-
-"" > 50
-
-"" < 50
-
-"" == 50
-
-false && false
-
-false || false
-
-!false
-
-"apple " + "banana"
-
-"apple"[0]
-
-"apple".length
-
-"apple".include?("a")
-
-0 % 0
-
-0.round
-
-0.abs
-
-0.floor
-
-0.ceil
-
-Math.sqrt(0)
-
-Math.sin(0)
-
-Math.cos(0)
-
-Math.tan(0)
-
-Math.asin(0)
-
-Math.acos(0)
-
-Math.atan(0)
-
-Math.log(0)
-
-Math.log10(0)
-
-Math::E ** 0
-
-10 ** 0
-```
+| ID                 | ブロック                    | Ruby                      | ブ→R | R→ブ |
+| ---                | ---                         | ---                       | ---   | ---   |
+| OPERATORS_ADD      | ( ) + ( )                   | `0 + 0`                   | ○    | ○    |
+| OPERATORS_SUBTRACT | ( ) - ( )                   | `0 - 0`                   | ○    | ○    |
+| OPERATORS_MULTIPLY | ( ) * ( )                   | `0 * 0`                   | ○    | ○    |
+| OPERATORS_DIVIDE   | ( ) / ( )                   | `0 / 0.0`                 | ○    | ○    |
+| OPERATORS_RANDOM   | (1) から (10) までの乱数    | `rand(1..10)`             | ○    | ○    |
+| OPERATORS_GT       | ( ) > (50)                  | `"" > 50`                 | ○    | ○    |
+| OPERATORS_LT       | ( ) < (50)                  | `"" < 50`                 | ○    | ○    |
+| OPERATORS_EQUALS   | ( ) = (50)                  | `"" == 50`                | ○    | ○    |
+| OPERATORS_AND      | \< \> かつ \< \>            | `false && false`          | ○    | ○    |
+| OPERATORS_OR       | \< \> または \< \>          | `false \|\| false`        | ○    | ○    |
+| OPERATORS_NOT      | \< \> ではない              | `!false`                  | ○    | ○    |
+| OPERATORS_JOIN     | (りんご) と (バナナ)        | `"りんご" + "バナナ"`     | ○    | ○    |
+| OPERATORS_LETTEROF | (りんご) の (1) 番目の文字  | `"りんご"[0]`             | ○    | ○    |
+| OPERATORS_LENGTH   | (りんご) の長さ             | `"りんご".length`         | ○    | ○    |
+| OPERATORS_CONTAINS | (りんご) に (り) が含まれる | `"りんご".include?("り")` | ○    | ○    |
+| OPERATORS_MOD      | ( ) を ( ) で割った余り     | `0 % 0`                   | ○    | ○    |
+| OPERATORS_ROUND    | ( ) を四捨五入              | `0.round`                 | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [絶対値▼]           | `0.abs`                   | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [切り下げ▼]         | `0.floor`                 | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [切り上げ▼]         | `0.ceil`                  | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [平方根▼]           | `Math.sqrt(0)`            | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [sin▼]              | `Math.sin(0)`             | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [cos▼]              | `Math.cos(0)`             | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [tan▼]              | `Math.tan(0)`             | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [asin▼]             | `Math.asin(0)`            | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [acos▼]             | `Math.acos(0)`            | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [atan▼]             | `Math.atan(0)`            | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [ln▼]               | `Math.log(0)`             | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [log▼]              | `Math.log10(0)`           | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [e ^▼]              | `Math::E ** 0`            | ○    | ○    |
+| OPERATORS_MATHOP   | ( ) の [10 ^▼]             | `10 ** 0`                 | ○    | ○    |
 
 ## 変数
 
