@@ -8,7 +8,10 @@
 
 このようにコードタブとRubyタブを使って、ブロックのプログラムとRubyのプログラムを相互に変換することができます。
 
-スモウルビーのブロックとRubyの命令との対応については、 [[こちらのページ|Japanese Mapping between the basic blocks and Ruby]] をご覧ください。
+スモウルビーのブロックとRubyの命令との対応については、次のページをご覧ください。
+
+-  [[スモウルビーの基本的なブロックとRubyの命令との対応|Japanese Mapping between the basic blocks and Ruby]]
+-  [[スモウルビーの拡張機能のブロックとRubyの命令との対応|Japanese Mapping between the extension blocks and Ruby]]
 
 ***
 
