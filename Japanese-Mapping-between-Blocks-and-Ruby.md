@@ -190,132 +190,53 @@
 
 ブロックとRubyの命令やリテラルとの対応は以下です。 `#f0765e` はカラーコード #f0765e を表しています。
 
-| ID                           | ブロック                               | Ruby                                             | ブ→R | R→ブ |
-| ---                          | ---                                    | ---                                              | ---   | ---   |
-| SENSING_TOUCHINGOBJECT       | (マウスポインター▼) に触れた          | `touching?("_mouse_")`                           |       |       |
-| SENSING_TOUCHINGCOLOR        | (#f0765e) 色に触れた                   | `touching_color?("#f0765e")`                     |       |       |
-| SENSING_COLORISTOUCHINGCOLOR | (#da343f) 色が (#3dd46a) 色に触れた    | `color_is_touching_color?("#da343f", "#3dd46a")` |       |       |
-| SENSING_DISTANCETO           | (マウスポインター▼) までの距離        | `distance("_mouse_")`                            |       |       |
-| SENSING_ASKANDWAIT           | (あなたの名前は何ですか?) と聞いて待つ | `ask("あなたの名前は何ですか?")`                 |       |       |
-| SENSING_ANSWER               | 答え                                   | `answer`                                         |       |       |
-| SENSING_KEYPRESSED           | (スペース▼) キーが押された            | `Keyboard.pressed?("space")`                     |       |       |
-| SENSING_MOUSEDOWN            | マウスが押された                       | `Mouse.down?`                                    |       |       |
-| SENSING_MOUSEX               | マウスのx座標                          | `Mouse.x`                                        |       |       |
-| SENSING_MOUSEY               | マウスのy座標                          | `Mouse.y`                                        |       |       |
-| SENSING_SETDRAGMODE          | ドラッグ [できる▼] ようにする         | `self.drag_mode = "draggable"`                   |       |       |
-| SENSING_LOUDNESS             | 音量                                   | `loudness`                                       |       |       |
-| SENSING_TIMER                | タイマー                               | `Timer.value`                                    |       |       |
-| SENSING_RESETTIMER           | タイマーをリセット                     | `Timer.reset`                                    |       |       |
-| SENSING_OF                   | (ステージ▼) の [背景 #▼]             | `stage.backdrop_number`                          |       |       |
-| SENSING_CURRENT              | 現在の [年▼]                          | `Time.now.year`                                  |       |       |
-| SENSING_DAYSSINCE2000        | 2000年からの日数                       | `days_since_2000`                                |       |       |
-| SENSING_USERNAME             | ユーザー名                             | `user_name`                                      |       |       |
+| ID                           | ブロック                                 | Ruby                                             | ブ→R | R→ブ |
+| ---                          | ---                                      | ---                                              | ---   | ---   |
+| SENSING_TOUCHINGOBJECT       | (マウスポインター▼) に触れた            | `touching?("_mouse_")`                           | ○    | ○    |
+| SENSING_TOUCHINGCOLOR        | (#f0765e) 色に触れた                     | `touching_color?("#f0765e")`                     | ○    | ○    |
+| SENSING_COLORISTOUCHINGCOLOR | (#da343f) 色が (#3dd46a) 色に触れた      | `color_is_touching_color?("#da343f", "#3dd46a")` | ○    | ○    |
+| SENSING_DISTANCETO           | (マウスポインター▼) までの距離          | `distance("_mouse_")`                            | ○    | ○    |
+| SENSING_ASKANDWAIT           | (あなたの名前は何ですか?) と聞いて待つ   | `ask("あなたの名前は何ですか?")`                 | ○    | ○    |
+| SENSING_ANSWER               | 答え                                     | `answer`                                         | ○    | ○    |
+| SENSING_KEYPRESSED           | (スペース▼) キーが押された              | `Keyboard.pressed?("space")`                     | ○    | ○    |
+| SENSING_MOUSEDOWN            | マウスが押された                         | `Mouse.down?`                                    | ○    | ○    |
+| SENSING_MOUSEX               | マウスのx座標                            | `Mouse.x`                                        | ○    | ○    |
+| SENSING_MOUSEY               | マウスのy座標                            | `Mouse.y`                                        | ○    | ○    |
+| SENSING_SETDRAGMODE          | ドラッグ [できる▼] ようにする           | `self.drag_mode = "draggable"`                   | ○    | ○    |
+| SENSING_LOUDNESS             | 音量                                     | `loudness`                                       | ○    | ○    |
+| SENSING_TIMER                | タイマー                                 | `Timer.value`                                    | ○    | ○    |
+| SENSING_RESETTIMER           | タイマーをリセット                       | `Timer.reset`                                    | ○    | ○    |
+| SENSING_OF                   | (ステージ▼) の [背景 #▼]               | `stage.backdrop_number`                          | ○    | ○    |
+| SENSING_OF                   | (ステージ▼) の [背景の名前▼]           | `stage.backdrop_name`                            | ○    | ○    |
+| SENSING_OF                   | (ステージ▼) の [音量▼]                 | `stage.volume`                                   | ○    | ○    |
+| SENSING_OF                   | (ステージ▼) の [%変数名%▼]             | `stage.variable("%変数名%")`                     | ○    | ○    |
+| SENSING_OF                   | (%スプライト名%▼) の [x座標▼]          | `sprite("%スプライト名%").x`                     | ○    | ○    |
+| SENSING_OF                   | (%スプライト名%▼) の [y座標▼]          | `sprite("%スプライト名%").y`                     | ○    | ○    |
+| SENSING_OF                   | (%スプライト名%▼) の [向き▼]           | `sprite("%スプライト名%").direction`             | ○    | ○    |
+| SENSING_OF                   | (%スプライト名%▼) の [コスチューム #▼] | `sprite("%スプライト名%").costume_number`        | ○    | ○    |
+| SENSING_OF                   | (%スプライト名%▼) の [コスチューム名▼] | `sprite("%スプライト名%").constume_name`         | ○    | ○    |
+| SENSING_OF                   | (%スプライト名%▼) の [大きさ▼]         | `sprite("%スプライト名%").size`                  | ○    | ○    |
+| SENSING_OF                   | (%スプライト名%▼) の [音量▼]           | `sprite("%スプライト名%").volume`                | ○    | ○    |
+| SENSING_CURRENT              | 現在の [年▼]                            | `Time.now.year`                                  | ○    | ○    |
+| SENSING_CURRENT              | 現在の [月▼]                            | `Time.now.month`                                 | ○    | ○    |
+| SENSING_CURRENT              | 現在の [日▼]                            | `Time.now.day`                                   | ○    | ○    |
+| SENSING_CURRENT              | 現在の [曜日▼]                          | `Time.now.wday + 1`                              | ○    | ○    |
+| SENSING_CURRENT              | 現在の [時▼]                            | `Time.now.hour`                                  | ○    | ○    |
+| SENSING_CURRENT              | 現在の [分▼]                            | `Time.now.min`                                   | ○    | ○    |
+| SENSING_CURRENT              | 現在の [秒▼]                            | `Time.now.sec`                                   | ○    | ○    |
+| SENSING_DAYSSINCE2000        | 2000年からの日数                         | `days_since_2000`                                | ○    | ○    |
+| SENSING_USERNAME             | ユーザー名                               | `user_name`                                      | ○    | ○    |
 
 選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
 
-| ID                               | ブロックの選択肢        | Ruby               | ブ→R | R→ブ |
-| ---                              | ---                     | ---                | ---   | ---   |
-| SENSING_TOUCHINGOBJECT_POINTER   | マウスのポインター      |                    |       |       |
-| SENSING_TOUCHINGOBJECT_EDGE      | 端                      |                    |       |       |
-| (なし)                           | %スプライト名%          | `"%スプライト名%"` | ○    | ○    |
-| SENSING_DISTANCETO_POINTER       | マウスのポインター      |                    |       |       |
-| SENSING_ASK_TEXT                 | あなたの名前は何ですか? |                    |       |       |
-| SENSING_SETDRAGMODE_DRAGGABLE    | できる                  |                    |       |       |
-| SENSING_SETDRAGMODE_NOTDRAGGABLE | できない                |                    |       |       |
-| SENSING_OF_XPOSITION             | x座標                   |                    |       |       |
-| SENSING_OF_YPOSITION             | y座標                   |                    |       |       |
-| SENSING_OF_DIRECTION             | 向き                    |                    |       |       |
-| SENSING_OF_COSTUMENUMBER         | コスチューム #          |                    |       |       |
-| SENSING_OF_COSTUMENAME           | コスチューム名          |                    |       |       |
-| SENSING_OF_SIZE                  | 大きさ                  |                    |       |       |
-| SENSING_OF_VOLUME                | 音量                    |                    |       |       |
-| SENSING_OF_BACKDROPNUMBER        | 背景 #                  |                    |       |       |
-| SENSING_OF_BACKDROPNAME          | 背景の名前              |                    |       |       |
-| SENSING_OF_STAGE                 | ステージ                |                    |       |       |
-| SENSING_CURRENT_YEAR             | 年                      |                    |       |       |
-| SENSING_CURRENT_MONTH            | 月                      |                    |       |       |
-| SENSING_CURRENT_DATE             | 日                      |                    |       |       |
-| SENSING_CURRENT_DAYOFWEEK        | 曜日                    |                    |       |       |
-| SENSING_CURRENT_HOUR             | 時                      |                    |       |       |
-| SENSING_CURRENT_MINUTE           | 分                      |                    |       |       |
-| SENSING_CURRENT_SECOND           | 秒                      |                    |       |       |
-
-```ruby
-
-
-`touching?("_edge_")`
-
-`touching?("Abby")`
-
-
-
-
-
-
-
-`distance("Abby")`
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-`self.drag_mode = "not draggable"`
-
-
-
-
-
-
-
-
-
-`sprite("Abby").y`
-
-`stage.backdrop_name`
-
-`stage.volume`
-
-`stage.variable("my variable")`
-
-`sprite("Abby").x`
-
-`sprite("Abby").direction`
-
-`sprite("Abby").costume_number`
-
-`sprite("Abby").costume_name`
-
-`sprite("Abby").size`
-
-`sprite("Abby").volume`
-
-`Time.now.year`
-
-`Time.now.month`
-
-`Time.now.day`
-
-`Time.now.wday + 1`
-
-`Time.now.hour`
-
-`Time.now.min`
-
-`Time.now.sec`
-
-
-
-
-```
+| ID                               | ブロックの選択肢   | Ruby               | ブ→R | R→ブ |
+| ---                              | ---                | ---                | ---   | ---   |
+| SENSING_TOUCHINGOBJECT_POINTER   | マウスのポインター | `"_mouse_"`        | ○    | ○    |
+| SENSING_TOUCHINGOBJECT_EDGE      | 端                 | `"_edge_"`         | ○    | ○    |
+| (なし)                           | %スプライト名%     | `"%スプライト名%"` | ○    | ○    |
+| SENSING_DISTANCETO_POINTER       | マウスのポインター | `"_mouse_"`        | ○    | ○    |
+| SENSING_SETDRAGMODE_DRAGGABLE    | できる             | `"draggable"`      | ○    | ○    |
+| SENSING_SETDRAGMODE_NOTDRAGGABLE | できない           | `"not draggable"`  | ○    | ○    |
 
 ## 演算
 
