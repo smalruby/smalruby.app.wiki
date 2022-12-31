@@ -12,9 +12,12 @@
 
 ## コードとRubyの相互変換
 
-スモウルビーの特徴の一つは、ブロックを組み合わせて作ったプログラムを、Rubyタブを押すだけでRubyのプログラムに変換できることです。さらに、RubyタブでRubyのプログラムを直接書くことができます。例えば、Rubyタブでキーボードを使って「move(10)」と入力してから、コードタブを押すと「(10)歩動かす」ブロックが追加できます。
+スモウルビーの特徴の一つは、ブロックを組み合わせて作ったプログラムを、Rubyタブを押すだけでRubyのプログラムに変換できることです。
+![Rubyタブを押すとRubyのプログラムに変換できる](https://github.com/smalruby/smalruby.app/wiki/assets/images/code_to_ruby.png)
 
-![画像](https://github.com/smalruby/smalruby.app/wiki/assets/images/code_to_ruby.png)
+さらに、RubyタブでRubyのプログラムを直接書くことができます。例えば、Rubyタブでキーボードを使って「move(10)」と入力してから、コードタブを押すと「(10)歩動かす」ブロックが追加できます。
+
+![Rubyのプログラムを直接書くことができる](https://github.com/smalruby/smalruby.app/wiki/assets/images/ruby_example.png)
 
 このようにコードタブとRubyタブを使って、ブロックのプログラムとRubyのプログラムを相互に変換することができます。
 
