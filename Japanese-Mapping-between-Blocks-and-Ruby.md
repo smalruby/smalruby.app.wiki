@@ -116,7 +116,7 @@
 | SOUND_SETVOLUMETO    | 音量を (100) %にする                | `self.volume = 100`                   | ○    | ○    |
 | SOUND_VOLUME         | 音量                                | `volume`                              | ○    | ○    |
 
-選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+選択肢とRubyの命令やリテラルとの対応は以下です。
 
 | ID                  | ブロックの選択肢 | Ruby      | ブ→R | R→ブ |
 | ---                 | ---              | ---       | ---   | ---   |
@@ -141,7 +141,7 @@
 | EVENT_BROADCAST              | (message1▼) を送る               | `broadcast("message1")`                                  | ○    | ○                                                        |
 | EVENT_BROADCASTANDWAIT       | (message1▼) を送って待つ         | `broadcast_and_wait("message1")`                         | ○    | ○                                                        |
 
-選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+選択肢とRubyの命令やリテラルとの対応は以下です。
 
 | ID                             | ブロックの選択肢 | Ruby            | ブ→R | R→ブ |
 | ---                            | ---              | ---             | ---   | ---   |
@@ -174,7 +174,7 @@
 | CONTROL_CREATECLONEOF   | (自分自身▼) のクローンを作る | `create_clone("_myself_")`                 | ○    | ○    |
 | CONTROL_DELETETHISCLONE | このクローンを削除する        | `delete_this_clone`                        | ○    | ○    |
 
-選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%スプライト名%"` というのは、例えばスプライトの名前が `スプライト1` だとするとRubyのリテラルが `"スプライト1"` に対応することを表しています。
 
 | ID                           | ブロックの選択肢                   | Ruby                        | ブ→R | R→ブ |
 | ---                          | ---                                | ---                         | ---   | ---   |
@@ -227,7 +227,7 @@
 | SENSING_DAYSSINCE2000        | 2000年からの日数                         | `days_since_2000`                                | ○    | ○    |
 | SENSING_USERNAME             | ユーザー名                               | `user_name`                                      | ○    | ○    |
 
-選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
+選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%スプライト名%"` というのは、例えばスプライトの名前が `スプライト1` だとするとRubyのリテラルが `"スプライト1"` に対応することを表しています。
 
 | ID                               | ブロックの選択肢   | Ruby               | ブ→R | R→ブ |
 | ---                              | ---                | ---                | ---   | ---   |
@@ -282,93 +282,44 @@
 
 このカテゴリのブロックは Scratch 3.0 と同じものです。
 
-ブロックとRubyの命令やリテラルとの対応は以下です。
+ブロックとRubyの命令やリテラルとの対応は以下です。「%変数%」はすべてのスプライト用の変数を表し、「%スプライト変数%」はこのスプライトのみの変数を表します。リストも同様に、「%リスト%」はすべてのスプライト用のリストを表し、「%スプライトリスト%」はこのスプライトのみのリストを表します。
 
-| ID                            | ブロック                                | Ruby                                | ブ→R | R→ブ |
-| ---                           | ---                                     | ---                                 | ---   | ---   |
-| DATA_SETVARIABLETO | %1 を %2 にする |
-| DATA_CHANGEVARIABLEBY | %1 を %2 ずつ変える |
-| DATA_SHOWVARIABLE | 変数 %1 を表示する |
-| DATA_HIDEVARIABLE | 変数 %1 を隠す |
-| DATA_ADDTOLIST | %1 を %2 に追加する |
-| DATA_DELETEOFLIST | %2 の %1 番目を削除する |
-| DATA_DELETEALLOFLIST | %1のすべてを削除する |
-| DATA_INSERTATLIST | %3 の %2 番目に %1 を挿入する |
-| DATA_REPLACEITEMOFLIST | %2 の %1 番目を %3 で置き換える |
-| DATA_ITEMOFLIST | %2 の %1 番目 |
-| DATA_ITEMNUMOFLIST | %2中の%1の場所 |
-| DATA_LENGTHOFLIST | %1 の長さ |
-| DATA_LISTCONTAINSITEM | %1 に %2 が含まれる |
-| DATA_SHOWLIST | リスト %1 を表示する |
-| DATA_HIDELIST | リスト %1 を隠す |
-| DATA_INDEX_ALL | すべて |
-| DATA_INDEX_LAST | 最後 |
-| DATA_INDEX_RANDOM | 乱数 |
-| NEW_LIST | リストを作る |
-| NEW_LIST_TITLE | 新しいリスト名: |
-| LIST_MODAL_TITLE | 新しいリスト |
-| LIST_ALREADY_EXISTS | リスト\ |
-| RENAME_LIST_TITLE | リスト\ |
-| RENAME_LIST_MODAL_TITLE | リスト名を変更 |
-| DEFAULT_LIST_ITEM | なにか |
-| DELETE_LIST | リスト「%1」を削除する |
-| RENAME_LIST | リスト名を変更 |
-
-選択肢とRubyの命令やリテラルとの対応は以下です。なお、 `"%コスチューム名%"` というのは、例えばコスチュームの名前が `コスチューム1` だとするとRubyのリテラルが `"コスチューム1"` に対応することを表しています。
-
-| ID                                     | ブロックの選択肢 | Ruby                  | ブ→R | R→ブ |
-| ---                                    | ---              | ---                   | ---   | ---   |
-
-```ruby
-$my_variable = 0
-@sprite_only_variable = 0
-$my_variable += 1
-@sprite_only_variable += 1
-show_variable("$my_variable")
-show_variable("@sprite_only_variable")
-hide_variable("$my_variable")
-hide_variable("@sprite_only_variable")
-
-$my_variable
-
-@sprite_only_variable
-
-list("$my_list")
-
-list("$sprite_only_list")
-
-list("$my_list").push("thing")
-list("$sprite_only_list").push("thing")
-list("$my_list").delete_at(1)
-list("$sprite_only_list").delete_at(1)
-list("$my_list").clear
-list("$sprite_only_list").clear
-list("$my_list").insert(1, "thing")
-list("$sprite_only_list").insert(1, "thing")
-list("$my_list")[1] = "thing"
-list("$sprite_only_list")[1] = "thing"
-
-list("$my_list")[1]
-
-list("$sprite_only_list")[1]
-
-list("$my_list").index("thing")
-
-list("$sprite_only_list").index("thing")
-
-list("$my_list").length
-
-list("$sprite_only_list").length
-
-list("$my_list").include?("thing")
-
-list("$sprite_only_list").include?("thing")
-
-show_list("$my_list")
-show_list("$sprite_only_list")
-hide_list("$my_list")
-hide_list("$sprite_only_list")
-```
+| ID                     | ブロック                                                   | Ruby                                              | ブ→R | R→ブ |
+| ---                    | ---                                                        | ---                                               | ---   | ---   |
+| (なし)                 | %変数%                                                     | `$%変数%`                                         | ○    | ○    |
+| (なし)                 | %スプライト変数%                                           | `@%スプライト変数%`                               | ○    | ○    |
+| DATA_SETVARIABLETO     | [%変数%▼] を (0) にする                                   | `$%変数% = 0`                                     | ○    | ○    |
+| DATA_SETVARIABLETO     | [スプライト%変数%▼] を (0) にする                         | `@スプライト = 0`                                 | ○    | ○    |
+| DATA_CHANGEVARIABLEBY  | [%変数%▼] を (1) ずつ変える                               | `$%変数% += 1`                                    | ○    | ○    |
+| DATA_CHANGEVARIABLEBY  | [%スプライト変数%▼] を (1) ずつ変える                     | `@%スプライト変数% += 1`                          | ○    | ○    |
+| DATA_SHOWVARIABLE      | 変数 [%変数%▼] を表示する                                 | `show_variable("$%変数%")`                        | ○    | ○    |
+| DATA_SHOWVARIABLE      | 変数 [%スプライト変数%▼] を表示する                       | `show_variable("@%スプライト変数%")`              | ○    | ○    |
+| DATA_HIDEVARIABLE      | 変数 [%変数%▼] を隠す                                     | `hide_variable("$%変数%")`                        | ○    | ○    |
+| DATA_HIDEVARIABLE      | 変数 [%スプライト変数%▼] を隠す                           | `hide_variable("@%スプライト変数%")`              | ○    | ○    |
+| (なし)                 | %リスト%                                                   | `list("$%リスト%")`                               | ○    | ○    |
+| (なし)                 | %スプライトリスト%                                         | `list("@%スプライトリスト%")`                     | ○    | ○    |
+| DATA_ADDTOLIST         | (なにか) を [%リスト%▼] に追加する                        | `list("$%リスト%").push("なにか")`                | ○    | ○    |
+| DATA_ADDTOLIST         | (なにか) を [%スプライトリスト%▼] に追加する              | `list("@%スプライトリスト%").push("なにか")`      | ○    | ○    |
+| DATA_DELETEOFLIST      | [%リスト%▼] の (1) 番目を削除する                         | `list("$%リスト%").delete_at(1)`                  | ○    | ○    |
+| DATA_DELETEOFLIST      | [%スプライトリスト%▼] の (1) 番目を削除する               | `list("@%スプライトリスト%").delete_at(1)`        | ○    | ○    |
+| DATA_DELETEALLOFLIST   | [%リスト%▼] のすべてを削除する                            | `list("$%リスト%").clear`                         | ○    | ○    |
+| DATA_DELETEALLOFLIST   | [%スプライトリスト%▼] のすべてを削除する                  | `list("@%スプライトリスト%").clear`               | ○    | ○    |
+| DATA_INSERTATLIST      | [%リスト%▼] の (1) 番目に (なにか) を挿入する             | `list("$%リスト%").insert(1, "なにか")`           | ○    | ○    |
+| DATA_INSERTATLIST      | [%スプライトリスト%▼] の (1) 番目に (なにか) を挿入する   | `list("@%スプライトリスト%").insert(1, "なにか")` | ○    | ○    |
+| DATA_REPLACEITEMOFLIST | [%リスト%▼] の (1) 番目を (なにか) で置き換える           | `list("$%リスト%")[1] = "なにか"`                 | ○    | ○    |
+| DATA_REPLACEITEMOFLIST | [%スプライトリスト%▼] の (1) 番目を (なにか) で置き換える | `list("@%スプライトリスト%")[1] = "なにか"`       | ○    | ○    |
+| DATA_ITEMOFLIST        | [%リスト%▼] の (1) 番目                                   | `list("$%リスト%")[1]`                            | ○    | ○    |
+| DATA_ITEMOFLIST        | [%スプライトリスト%▼] の (1) 番目                         | `list("@%スプライトリスト%")[1]`                  | ○    | ○    |
+| DATA_ITEMNUMOFLIST     | [%リスト%▼] 中の (1) の場所                               | `list("$%リスト%").index("なにか")`               | ○    | ○    |
+| DATA_ITEMNUMOFLIST     | [%スプライトリスト%▼] 中の (1) の場所                     | `list("@%スプライトリスト%").index("なにか")`     | ○    | ○    |
+| DATA_LENGTHOFLIST      | [%リスト%▼] の長さ                                        | `list("$%リスト%").length`                        | ○    | ○    |
+| DATA_LENGTHOFLIST      | [%スプライトリスト%▼] の長さ                              | `list("@%スプライトリスト%").length`              | ○    | ○    |
+| DATA_LISTCONTAINSITEM  | [%リスト%▼] に (なにか) が含まれる                        | `list("$%リスト%").include?("なにか")`            | ○    | ○    |
+| DATA_LISTCONTAINSITEM  | [%スプライトリスト%▼] に (なにか) が含まれる              | `list("@%スプライトリスト%").include?("なにか")`  | ○    | ○    |
+| DATA_SHOWLIST          | リスト [%リスト%▼] を表示する                             | `show_list("$%リスト%")`                          | ○    | ○    |
+| DATA_SHOWLIST          | リスト [%スプライトリスト%▼] を表示する                   | `show_list("@%スプライトリスト%")`                | ○    | ○    |
+| DATA_HIDELIST          | リスト [%リスト%▼] を隠す                                 | `hide_list("$%リスト%")`                          | ○    | ○    |
+| DATA_HIDELIST          | リスト [%スプライトリスト%▼] を隠す                       | `hide_list("@%スプライトリスト%")`                | ○    | ○    |
 
 ## ブロック定義
 
