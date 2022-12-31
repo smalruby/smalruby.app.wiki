@@ -219,6 +219,7 @@
 | SENSING_OF                   | (%スプライト名%▼) の [コスチューム名▼] | `sprite("%スプライト名%").constume_name`         | ○    | ○    |
 | SENSING_OF                   | (%スプライト名%▼) の [大きさ▼]         | `sprite("%スプライト名%").size`                  | ○    | ○    |
 | SENSING_OF                   | (%スプライト名%▼) の [音量▼]           | `sprite("%スプライト名%").volume`                | ○    | ○    |
+| SENSING_OF                   | (%スプライト名%▼) の [%変数名%▼]       | `sprite("%スプライト名%").variable("%変数名%")`  | ○    | ○    |
 | SENSING_CURRENT              | 現在の [年▼]                            | `Time.now.year`                                  | ○    | ○    |
 | SENSING_CURRENT              | 現在の [月▼]                            | `Time.now.month`                                 | ○    | ○    |
 | SENSING_CURRENT              | 現在の [日▼]                            | `Time.now.day`                                   | ○    | ○    |
