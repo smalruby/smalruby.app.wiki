@@ -2,6 +2,8 @@
 
 スモウルビーとは、 [Scratch 3.0](https://scratch.mit.edu)をベースにして開発している[Ruby](https://www.ruby-lang.org/ja/)の文法を学習できるウェブベースのプログラミング環境です。 **ウェブブラウザで https://smalruby.app にアクセスするだけで無料で利用できます** 。インストールやバージョンアップは必要ありません(※1)。
 
+[最近のニュース >](https://github.com/smalruby/smalruby3-develop/discussions/categories/announcements)
+
 ## スモウルビーのゴール
 
 - プログラムの作成を通じてRubyの文法を学べること
