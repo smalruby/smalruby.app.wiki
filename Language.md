@@ -1,3 +1,7 @@
+> **This wiki has moved.** The documentation is now in [docs/ of smalruby3-editor](https://github.com/smalruby/smalruby3-editor/tree/develop/docs). For Mesh v2, see [docs/extension-mesh-v2](https://github.com/smalruby/smalruby3-editor/tree/develop/docs/extension-mesh-v2).
+>
+> **この wiki は移りました。** 説明は [smalruby3-editor の docs/](https://github.com/smalruby/smalruby3-editor/tree/develop/docs) にあります。メッシュ v2 は [docs/extension-mesh-v2](https://github.com/smalruby/smalruby3-editor/tree/develop/docs/extension-mesh-v2) をご覧ください。
+
 # Smalruby 言語仕様
 
 Smalruby は Ruby のサブセット言語であり、Scratch 3.0 のブロックプログラミングと 1 対 1 で対応するように設計されています。実行時には Opal を用いて JavaScript に変換されますが、エディタ上ではブロックと相互に変換可能な Ruby コードとして扱われます。

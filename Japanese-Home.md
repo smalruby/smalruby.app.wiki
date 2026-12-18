@@ -1,3 +1,7 @@
+> **This wiki has moved.** The documentation is now in [docs/ of smalruby3-editor](https://github.com/smalruby/smalruby3-editor/tree/develop/docs). For Mesh v2, see [docs/extension-mesh-v2](https://github.com/smalruby/smalruby3-editor/tree/develop/docs/extension-mesh-v2).
+>
+> **この wiki は移りました。** 説明は [smalruby3-editor の docs/](https://github.com/smalruby/smalruby3-editor/tree/develop/docs) にあります。メッシュ v2 は [docs/extension-mesh-v2](https://github.com/smalruby/smalruby3-editor/tree/develop/docs/extension-mesh-v2) をご覧ください。
+
 # スモウルビー：Smalruby
 
 スモウルビーとは、 [Scratch 3.0](https://scratch.mit.edu)をベースにして開発している[Ruby](https://www.ruby-lang.org/ja/)の文法を学習できるウェブベースのプログラミング環境です。 **ウェブブラウザで https://smalruby.app にアクセスするだけで無料で利用できます** 。インストールやバージョンアップは必要ありません(※1)。
